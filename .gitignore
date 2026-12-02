@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output. The built site is published to the gh-pages branch by the deploy workflow.
+dist/
+
+# Local caches and environment files
+.vite/
+.cache/
+.env
+.env.*
+!.env.example
+
+# Logs and editor or OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

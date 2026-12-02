@@ -1,0 +1,396 @@
+/* Certificates, "The Desk" (chapter 06). Only the certificates section is styled here. */
+
+.cdesk {
+  width: 100%;
+}
+
+/* ---- toolbar ---------------------------------------------------------- */
+.cdesk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 0 0 14px 0;
+  font-family: var(--font-family);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.cdesk-hint {
+  border: 1px solid var(--primary);
+  padding: 7px 10px;
+  line-height: 1;
+}
+.cdesk-tools {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.cdesk-btn {
+  font-family: var(--font-family);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: #000;
+  border: 1px solid var(--primary);
+  padding: 10px 14px;
+  min-height: 40px;
+  cursor: pointer;
+  border-radius: 0;
+}
+.cdesk-btn:hover,
+.cdesk-btn:focus-visible {
+  background: var(--primary);
+  color: #000;
+  outline: none;
+}
+
+/* ---- board ------------------------------------------------------------ */
+.cdesk-board {
+  --w: 190px;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--border-red);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.cdesk-scan {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.035) 0px,
+    rgba(255, 255, 255, 0.035) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* ---- cards ------------------------------------------------------------ */
+.cdesk-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  transform: translate3d(var(--x, 0px), var(--y, 0px), 0);
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+  -webkit-user-drag: none;
+}
+.cdesk-card:focus-visible {
+  outline: 2px solid var(--primary, #ff0000);
+  outline-offset: 4px;
+}
+.cdesk-board.is-ready .cdesk-card {
+  transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cdesk-tilt {
+  position: relative;
+  padding: 8px 8px 10px 8px;
+  background: #eceae4;
+  border-radius: 2px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65);
+  transform: rotate(calc(var(--r, 0deg) + var(--tilt, 0deg)));
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+/* drop in when the board scrolls into view */
+.cdesk-board:not(.is-in) .cdesk-tilt {
+  opacity: 0;
+}
+.cdesk-board.is-in .cdesk-tilt {
+  animation: cdeskDrop 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes cdeskDrop {
+  0% {
+    opacity: 0;
+    translate: 0 -120px;
+    scale: 0.92;
+  }
+  55% {
+    opacity: 1;
+  }
+  78% {
+    translate: 0 6px;
+    scale: 1.01;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* red pin */
+.cdesk-pin {
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff6b6b 0 12%, var(--primary) 45%, #7a0000 100%);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.6);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cdesk-shot {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #000;
+  overflow: hidden;
+}
+.cdesk-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.cdesk-cap {
+  height: 52px;
+  padding: 7px 2px 0 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+.cdesk-num {
+  font-family: var(--font-family);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+}
+.cdesk-name {
+  font-family: var(--second-family);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* hover: a small lift (fine pointers only) */
+@media (hover: hover) and (pointer: fine) {
+  .cdesk-card:hover .cdesk-tilt {
+    transform: rotate(calc(var(--r, 0deg) * 0.4 + var(--tilt, 0deg))) scale(1.03);
+  }
+}
+
+/* grabbed: lift, tilt and shadow; no easing so it follows the pointer */
+.cdesk-card.is-drag {
+  cursor: grabbing;
+  transition: none !important;
+}
+.cdesk-card.is-drag .cdesk-tilt {
+  transition: none;
+  transform: rotate(calc(var(--r, 0deg) + var(--tilt, 0deg))) scale(1.06);
+  box-shadow: 0 26px 40px rgba(0, 0, 0, 0.75), 0 0 0 1px var(--primary);
+}
+.cdesk-card:focus-visible .cdesk-tilt {
+  box-shadow: 0 0 0 2px var(--primary), 0 6px 14px rgba(0, 0, 0, 0.65);
+}
+
+/* ---- red dither and the real photo ------------------------------------ */
+/* The dither is the default look. The real photo fades in on hover (mouse)
+   or when the card is locked by a tap or click. */
+.cdesk-shot .cdesk-dither {
+  z-index: 1;
+  opacity: 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.cdesk-card.has-dither .cdesk-dither {
+  opacity: 1;
+}
+.cdesk-shot .cdesk-real {
+  z-index: 2;
+  opacity: 0;
+}
+.cdesk-card.is-real .cdesk-real,
+.cdesk-card.no-dither .cdesk-real {
+  opacity: 1;
+}
+.cdesk-card.is-locked .cdesk-tilt {
+  box-shadow: 0 0 0 1px var(--primary), 0 6px 14px rgba(0, 0, 0, 0.65);
+}
+
+/* glitch in: noisy red slices that settle into the photo */
+.cdesk-card.is-real .cdesk-real {
+  animation: cdeskGlitchIn 0.42s steps(8, end) both;
+}
+/* glitch out: the dither flickers back in */
+.cdesk-card.has-dither:not(.is-real) .cdesk-dither {
+  animation: cdeskDitherIn 0.34s steps(5, end) both;
+}
+@keyframes cdeskGlitchIn {
+  0% {
+    opacity: 1;
+    clip-path: inset(30% 0 55% 0);
+    transform: translateX(-7px);
+    filter: sepia(1) saturate(7) hue-rotate(-45deg) contrast(1.6);
+  }
+  25% {
+    clip-path: inset(8% 0 70% 0);
+    transform: translateX(5px);
+  }
+  45% {
+    clip-path: inset(62% 0 12% 0);
+    transform: translateX(-3px);
+    filter: sepia(1) saturate(5) hue-rotate(-45deg) contrast(1.3) brightness(1.2);
+  }
+  65% {
+    clip-path: inset(0 0 0 0);
+    transform: translateX(2px);
+    filter: contrast(1.15) brightness(0.9);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes cdeskDitherIn {
+  0% {
+    opacity: 0.2;
+    clip-path: inset(0 0 40% 0);
+    transform: translateX(5px);
+  }
+  50% {
+    opacity: 1;
+    clip-path: inset(20% 0 0 0);
+    transform: translateX(-3px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+/* ---- expanded view inside the board ---------------------------------- */
+.cdesk-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(0, 0, 0, 0.92);
+}
+.cdesk-sheet.is-open {
+  display: flex;
+}
+.cdesk-panel {
+  width: min(640px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  background: #000;
+  border: 1px solid var(--primary);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 0 40px rgba(255, 0, 0, 0.2);
+}
+.cdesk-sheet-img {
+  width: 100%;
+  max-height: 52vh;
+  object-fit: contain;
+  background: #111;
+  display: block;
+  pointer-events: none;
+}
+.cdesk-sheet-num {
+  font-family: var(--font-family);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--primary);
+}
+.cdesk-sheet-title {
+  margin: 0;
+  font-family: var(--second-family);
+  font-weight: 800;
+  font-size: clamp(26px, 4vw, 40px);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+.cdesk-sheet-desc {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: #b5b5b5;
+}
+.cdesk-sheet-meta {
+  font-family: var(--font-family);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+.cdesk-close {
+  align-self: flex-end;
+}
+
+/* ---- small screens ---------------------------------------------------- */
+@media (max-width: 640px) {
+  .cdesk-toolbar {
+    font-size: 10px;
+  }
+  .cdesk-tools {
+    margin-left: 0;
+    width: 100%;
+  }
+  .cdesk-tools .cdesk-btn {
+    flex: 1 1 0;
+  }
+  .cdesk-sheet-img {
+    max-height: 40vh;
+  }
+  .cdesk-name {
+    font-size: 16px;
+  }
+}
+
+/* ---- reduced motion --------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .cdesk-board .cdesk-tilt,
+  .cdesk-board.is-in .cdesk-tilt {
+    animation: none;
+    opacity: 1;
+  }
+  .cdesk-board.is-ready .cdesk-card,
+  .cdesk-tilt {
+    transition: none !important;
+  }
+  /* no glitch: the swap between dither and photo is instant */
+  .cdesk-card.is-real .cdesk-real,
+  .cdesk-card.has-dither:not(.is-real) .cdesk-dither {
+    animation: none;
+  }
+}

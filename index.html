@@ -1423,7 +1423,9 @@
       overflow: visible;
       min-height: calc(100vh - 60px);
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      justify-content: center;
+      align-items: stretch;
     }
     .lab-header {
       width: 100%;
@@ -1445,7 +1447,7 @@
       margin: 0;
     }
     .lab-huge-title span {
-      color: var(--primary);
+      color: inherit;
     }
     .lab-desc {
       max-width: 720px;
@@ -1455,90 +1457,9 @@
       color: #A0A0A0;
       margin: 10px 0 16px 0;
     }
-    .lab-tags {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-      width: 100%;
-      margin-top: 12px;
-      margin-bottom: 18px;
-    }
-    .lab-tag-pill {
-      font-family: var(--font-family);
-      background: rgba(14, 14, 14, 0.92);
-      border: 1px solid rgba(255, 0, 0, 0.35);
-      padding: 8px 10px;
-      border-radius: 2px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 60px;
-      text-align: left;
-      cursor: pointer;
-      position: relative;
-      transition: all 0.22s ease;
-      text-transform: uppercase;
-    }
-    .lab-tag-pill:hover {
-      border-color: var(--primary);
-      background: rgba(255, 0, 0, 0.08);
-      box-shadow: 0 0 14px rgba(255, 0, 0, 0.22);
-    }
-    .lab-tag-pill.active {
-      border-color: #FF0000 !important;
-      background: rgba(255, 0, 0, 0.14) !important;
-      box-shadow: 0 0 18px rgba(255, 0, 0, 0.4) !important;
-    }
-    .lab-tag-pill .pill-num {
-      color: var(--primary);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      margin-bottom: 3px;
-      display: block;
-    }
-    .lab-tag-pill .pill-name {
-      color: #D1D5DB;
-      font-size: 10px;
-      font-weight: 600;
-      line-height: 1.25;
-      letter-spacing: 0.015em;
-      display: block;
-    }
-    .lab-tag-pill.active .pill-name {
-      color: #FFFFFF;
-    }
-    .lab-tag-pill .pill-arrow {
-      color: var(--primary);
-      font-size: 10px;
-      opacity: 0.55;
-      position: absolute;
-      bottom: 5px;
-      right: 7px;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .lab-tag-pill:hover .pill-arrow,
-    .lab-tag-pill.active .pill-arrow {
-      opacity: 1;
-      transform: translate(2px, -2px);
-    }
-    @media (max-width: 1024px) {
-      .lab-tags {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-    @media (max-width: 640px) {
-      .lab-tags {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .lab-section {
-        min-height: auto;
-        padding: 50px 0;
-      }
-    }
     .lab-cards-stage {
       width: 100%;
-      margin-top: 14px;
+      margin-top: 26px;
       position: relative;
       overflow: visible;
     }
@@ -1549,6 +1470,23 @@
       background: transparent;
       border: none;
       box-shadow: none;
+    }
+    @media (max-width: 640px) {
+      .lab-section {
+        min-height: auto;
+        padding: 50px 0;
+      }
+      .lab-section .cert-heading {
+        font-size: 16vw;
+        white-space: nowrap;
+      }
+      .lab-section .cert-heading + .title-rule,
+      .lab-section .cert-heading ~ .lab-desc {
+        margin-top: 0;
+      }
+      .lab-section .cert-heading ~ .lab-desc {
+        padding-top: 84px;
+      }
     }
 
     /* ==========================================================
@@ -2650,7 +2588,7 @@
     .statement-big { font-size: clamp(46px, 8.4vw, 140px); }
     .works-title, .lab-huge-title { font-size: clamp(64px, 12vw, 200px); }
     .contact-title { font-size: clamp(76px, 17vw, 280px); }
-    .statement-big .red, .works-title span.red, .lab-huge-title span, .contact-title span.red { color: var(--primary); }
+    .statement-big .red, .works-title span.red, .contact-title span.red { color: var(--primary); }
     .t-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.06em; margin-bottom: -0.06em; }
     .t-wi { display: inline-block; transform: translateY(108%); transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(var(--wi, 0) * 70ms); }
     .t-in .t-wi { transform: translateY(0); }
@@ -2986,8 +2924,8 @@
       35% { color: var(--primary); -webkit-text-stroke: 1.8px #fff; filter: drop-shadow(0 0 34px rgba(255,0,0,1)); transform: translateY(-6%); }
       100% { transform: translateY(0); }
     }
-    .digital-giant-text span { transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), color var(--tr-normal), -webkit-text-stroke var(--tr-normal), filter var(--tr-normal); }
-    .digital-giant-text span:hover { transform: translateY(-7%); }
+    /* hover = simple light on/off: no letter lift, no animated glow (animating blur on every letter caused jank and stalled the video) */
+    .digital-giant-text span { transition: none; }
     .digital-video-container.reveal-media::before {
       content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 5; pointer-events: none;
       background: linear-gradient(90deg, rgba(255,0,0,0), var(--primary), rgba(255,0,0,0));
@@ -3344,7 +3282,7 @@
   color: rgba(255, 40, 40, 0.16);
   -webkit-text-stroke: 1.6px #ffffff;
   text-shadow: none;
-  filter: drop-shadow(0 0 4px #ff2a2a) drop-shadow(0 0 22px rgba(255, 0, 0, 0.9)) drop-shadow(0 0 48px rgba(255, 0, 0, 0.55));
+  filter: drop-shadow(0 0 4px #ff2a2a) drop-shadow(0 0 22px rgba(255, 0, 0, 0.9));
 }
 .digital-giant-text.revealed span { animation: igniteH 1.8s ease-out backwards; animation-delay: calc(0.35s + var(--i, 0) * 90ms); }
 @keyframes igniteH {
@@ -3420,7 +3358,7 @@
   [data-chapter="02"]::before, [data-chapter="03"]::before { top: 70px; right: 4vw; font-size: 25vw; }
   .digital-section[data-chapter="04"]::before { top: 10px; right: 4vw; font-size: 21vw; }
   [data-chapter="05"]::before { top: 152px; right: 4vw; font-size: 25vw; }
-  [data-chapter="06"]::before { top: 199px; right: 4vw; font-size: 22vw; }
+  [data-chapter="06"]::before { top: 128px; right: 4vw; font-size: 22vw; }
   [data-chapter="07"]::before { top: 124px; right: 4vw; font-size: 25vw; }
   #hero::before { top: 56px; right: 4vw; font-size: 22vw; -webkit-text-stroke: 1.2px rgba(255, 70, 70, 0.72); filter: drop-shadow(0 0 6px rgba(255, 0, 0, 0.35)); transform: translate3d(0, calc(var(--py, 0) * 0.5px), 0); }
 }
@@ -3524,15 +3462,6 @@
 .id-fields dd { margin: 0.28em 0 0; color: #f2f2f2; font-size: 1em; }
 .id-dot { display: inline-block; width: 0.62em; height: 0.62em; border-radius: 50%; background: #ff2a2a; box-shadow: 0 0 0.9em #f00; margin-right: 0.6em; animation: idBlink 1.4s ease-in-out infinite; }
 @keyframes idBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-.id-foot { display: flex; align-items: flex-end; gap: 0.9em; opacity: clamp(0, calc((var(--fp) - 0.4) * 3), 1); }
-.id-barcode { position: relative; overflow: hidden; display: block; flex: 1; min-width: 0; height: 3em; opacity: 0.92;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 7px, #120b0b 7px 9px, transparent 9px 23px, #120b0b 23px 24px, transparent 24px 29px),
-    repeating-linear-gradient(90deg, #f2f2f2 0 2px, transparent 2px 4px, #f2f2f2 4px 5px, transparent 5px 8px, #f2f2f2 8px 11px, transparent 11px 12px, #f2f2f2 12px 13px, transparent 13px 17px); }
-.id-barcode::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 30%; background: linear-gradient(90deg, transparent, rgba(255, 30, 30, 0.9), transparent); transform: translateX(-120%); }
-.id-scene.id-on .id-barcode::after { animation: idSweep 3.4s linear infinite; }
-@keyframes idSweep { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(380%); } }
-.id-foot em { font-style: normal; color: var(--text-muted); font-size: 0.8em; letter-spacing: 0.2em; white-space: nowrap; }
 .id-photo { position: absolute; left: 0; top: 0; z-index: 2; transform-origin: 0 0; will-change: transform, opacity; pointer-events: auto; user-select: none; -webkit-user-drag: none; }
 .id-ph-in { position: absolute; inset: 0; clip-path: inset(0 0 100% 0); }
 .id-ph-in img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 1.5px rgba(255, 80, 80, 0.95)) drop-shadow(-12px 0 22px rgba(255, 0, 0, 0.3)); }
@@ -3548,19 +3477,270 @@
   .id-scene.id-flow { overflow: hidden; }
   .id-card { --bo: 4px; }
   .id-inner { font-size: clamp(9px, 2.85cqw, 12px); top: 4.2cqw; bottom: 3.4cqw; gap: 1.2cqw; }
+  .id-fields { gap: 0.3em; }
+  .id-fields dd { margin-top: 0.12em; }
   .id-head b { font-size: 1.35em; }
-  .id-barcode { height: 2.2em; }
 }
 @media (prefers-reduced-motion: reduce) {
   .id-ph-in { clip-path: none; animation: none !important; }
   .id-ph-in img { animation: none !important; }
   .id-scanline { display: none; }
   .id-dot { animation: none; }
-  .id-barcode::after { display: none; }
 }
+
+    /* ==========================================================
+       AWARDS: hanging medal on a verlet lanyard, shown as a block
+       under the certificates board (chapter 06). Only
+       transform/opacity animate; the rope runs in rAF only while
+       the block is on screen. No SVG filters.
+       ========================================================== */
+    .prize-section {
+      position: relative;
+      width: 100%;
+      flex: 0 0 auto;
+      margin-top: clamp(24px, 3vw, 40px);
+      padding-top: clamp(12px, 1.6vw, 24px);
+      overflow-x: clip;
+    }
+    /* the confetti canvas reaches UP px above the block so bursts can fly over
+       the certificates board; the JS in the awards script uses the same UP value */
+    .prize-canvas {
+      position: absolute;
+      left: 0;
+      top: -480px;
+      width: 100%;
+      height: calc(100% + 480px);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .prize-stage {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: clamp(28px, 5vw, 84px);
+      margin-top: clamp(20px, 3vw, 40px);
+      padding-bottom: clamp(48px, 7vw, 96px);
+    }
+
+    /* medal */
+    .prize-medal {
+      position: relative;
+      width: min(100%, 400px);
+      justify-self: center;
+      opacity: 0;
+      transform: translate3d(0, 48px, 0) scale(0.84);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .prize-core {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 440 / 552;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .prize-glow {
+      position: absolute;
+      left: 50%;
+      top: 60%;
+      width: 118%;
+      aspect-ratio: 1 / 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 0, 0, 0.5) 0%, rgba(255, 0, 0, 0.18) 40%, rgba(255, 0, 0, 0) 68%);
+      pointer-events: none;
+      animation: prizeGlow 3.2s ease-in-out infinite;
+    }
+    .prize-pulse {
+      position: absolute;
+      left: 50%;
+      top: 60%;
+      width: 80%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      transform: translate(-50%, -50%) scale(0.7);
+      opacity: 0;
+      pointer-events: none;
+      animation: prizePulse 2.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+    }
+    .prize-pulse.p2 { animation-delay: 1.4s; }
+    .prize-svg {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .prize-shine-rect { animation: prizeShine 5s ease-in-out infinite; }
+    .prize-section.is-in .prize-medal { opacity: 1; transform: none; }
+    .prize-section:not(.is-live) .prize-anim { animation-play-state: paused; }
+
+    /* copy column */
+    .prize-copy { position: relative; }
+    .prize-stamp {
+      display: inline-block;
+      font-family: var(--display);
+      font-size: clamp(20px, 2.2vw, 28px);
+      line-height: 1;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      border: 3px solid var(--primary);
+      padding: 8px 16px 6px;
+      transform: rotate(-5deg) scale(1.9);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+    }
+    .prize-section.is-in .prize-stamp {
+      opacity: 1;
+      transform: rotate(-5deg) scale(1);
+      transition-delay: 0.9s, 0.9s;
+    }
+    .prize-big {
+      margin: 18px 0 0;
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(56px, 8.4vw, 132px);
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+    .prize-line { display: block; overflow: hidden; padding: 0.03em 0 0.04em; }
+    .prize-line > span {
+      display: inline-block;
+      transform: translate3d(0, 108%, 0);
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s);
+    }
+    .prize-section.is-in .prize-line > span { transform: translate3d(0, 0, 0); }
+    .prize-line.l1 > span { color: #FFFFFF; }
+    .prize-line.l2 > span { color: transparent; -webkit-text-stroke: 2px var(--primary); }
+    .prize-line.l3 > span { color: var(--primary); }
+    .prize-by {
+      margin: 22px 0 0;
+      font-family: var(--font-family);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      opacity: 0;
+      transform: translate3d(-16px, 0, 0);
+      transition: opacity 0.9s ease 1.1s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.1s;
+    }
+    .prize-section.is-in .prize-by { opacity: 1; transform: none; }
+    .prize-by b { font-weight: 700; }
+
+    /* ribbon marquee */
+    .prize-ribbon {
+      position: relative;
+      z-index: 1;
+      margin-top: 8px;
+      padding: 14px 0 12px;
+      background: var(--primary);
+      transform: rotate(-1.5deg);
+      overflow: hidden;
+    }
+    .prize-ribbon-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: prizeMarquee 24s linear infinite;
+    }
+    .prize-ribbon-grp { display: flex; flex-shrink: 0; }
+    .prize-ribbon-grp span {
+      font-family: var(--display);
+      font-size: clamp(24px, 3.4vw, 44px);
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: #000;
+      white-space: nowrap;
+      text-transform: uppercase;
+      padding-right: 0.6em;
+    }
+
+    @keyframes prizeGlow { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+    @keyframes prizePulse {
+      0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0.9; }
+      100% { transform: translate(-50%, -50%) scale(1.32); opacity: 0; }
+    }
+    @keyframes prizeShine {
+      0%, 36% { transform: translateX(-230px) skewX(-20deg); }
+      100% { transform: translateX(230px) skewX(-20deg); }
+    }
+    @keyframes prizeMarquee {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @media (max-width: 768px) {
+      .prize-section { margin-top: 20px; padding-top: 8px; }
+      .prize-stage { grid-template-columns: 1fr; gap: 26px; margin-top: 20px; }
+      .prize-medal { width: 272px; justify-self: center; }
+      .prize-big { font-size: 15.5vw; }
+      .prize-ribbon-grp span { font-size: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .prize-anim, .prize-anim * { animation: none !important; }
+      .prize-medal, .prize-stamp, .prize-by, .prize-line > span {
+        transition: none !important;
+        opacity: 1 !important;
+      }
+      .prize-medal { transform: none !important; }
+      .prize-stamp { transform: rotate(-5deg) !important; }
+      .prize-by { transform: none !important; }
+      .prize-line > span { transform: none !important; }
+      .prize-canvas { display: none; }
+      .prize-core { cursor: default !important; }
+    }
+  </style>
+  <style>
+    /* Accessibility: visible keyboard focus, skip link, screen-reader-only labels */
+    :focus-visible {
+      outline: 2px solid var(--primary, #ff0000);
+      outline-offset: 3px;
+    }
+    .site-input:focus-visible,
+    .site-textarea:focus-visible {
+      outline: 2px solid var(--primary, #ff0000);
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 100000;
+      padding: 10px 14px;
+      background: #000;
+      color: #fff;
+      border: 2px solid var(--primary, #ff0000);
+      font-family: var(--font-family, monospace);
+      font-size: 14px;
+      text-decoration: none;
+      transform: translateY(-200%);
+    }
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+    #main:focus {
+      outline: none;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
   </style>
 </head>
 <body class="intro-active">
+
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Cyberpunk Scroll Progress Indicator -->
   <div class="scroll-progress-bar" id="scrollProgressBar"></div>
@@ -3702,7 +3882,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- ==========================================================
        2. HERO / ABOUT LANDING SECTION ("HEY, I'M YASH")
        ========================================================== -->
@@ -3723,7 +3903,6 @@
               <div style="--i:2"><dt>Focus</dt><dd>Power systems &bull; Embedded IoT &bull; Simulations</dd></div>
               <div style="--i:3"><dt>Status</dt><dd><i class="id-dot"></i>Open for internships &amp; collaborations</dd></div>
             </dl>
-            <div class="id-foot"><span class="id-barcode" aria-hidden="true"></span><em>01 / ABOUT</em></div>
           </div>
         </div>
         <div class="id-photo" id="idPhoto"><div class="id-ph-in"><img src="./yash-photo.webp" alt="Yash Nemane" width="1100" height="2034" decoding="async" fetchpriority="high" draggable="false"></div><i class="id-scanline" aria-hidden="true"></i></div>
@@ -3873,7 +4052,7 @@
               </div>
               <div class="font-mono text-red intern-tag">// INDUSTRIAL TRAINEE</div>
               <h3 class="intern-title">TRANSFORMER REPAIR &amp; MAINTENANCE</h3>
-              <p class="intern-company">JAGADAMBA ELECTRONICS (SHIVAJI INDUSTRIES)</p>
+              <p class="intern-company">JAGDAMBA ELECTRICALS (SHIVAJI INDUSTRIES)</p>
               <p class="intern-desc">
                 Intensive industrial training in transformer repair and maintenance, gaining direct practical exposure to real high-voltage equipment.
               </p>
@@ -4001,7 +4180,7 @@
       <div class="intern-morph-body" id="internMorphBody">
         <div class="font-mono text-red intern-tag" id="internMorphTag">// INDUSTRIAL TRAINEE</div>
         <h3 class="intern-title intern-morph-title" id="internMorphTitle">TRANSFORMER REPAIR &amp; MAINTENANCE</h3>
-        <p class="intern-company intern-morph-company" id="internMorphCompany">JAGADAMBA ELECTRONICS (SHIVAJI INDUSTRIES)</p>
+        <p class="intern-company intern-morph-company" id="internMorphCompany">JAGDAMBA ELECTRICALS (SHIVAJI INDUSTRIES)</p>
         <p class="intern-desc intern-morph-desc" id="internMorphDesc"></p>
 
         <!-- Staggered Expanded Details -->
@@ -4238,56 +4417,126 @@
         
         <div class="lab-header reveal-item">
           <div class="lab-tag-lead">// CH.06 — THE PROOF: EXPERIENCE AND CERTIFICATION</div>
-          <h2 class="lab-huge-title">
+          <h2 class="lab-huge-title cert-heading">
             CERTIFICATES<span class="text-red">.</span>
           </h2>
           <p class="lab-desc">
             Practical industrial experience in high-voltage apparatus and transformer systems, hands-on engineering in Generative AI architectures, national technical symposium victories, and foundational IT distinction.
           </p>
-
-          <div class="lab-tags">
-            <button class="lab-tag-pill" onclick="filterTag(this)">
-              <span class="pill-num">01 //</span>
-              <span class="pill-name">[PURSUIT '25 - WINNER]</span>
-              <span class="pill-arrow">↗</span>
-            </button>
-            <button class="lab-tag-pill" onclick="filterTag(this)">
-              <span class="pill-num">02 //</span>
-              <span class="pill-name">[PROJECT XPO 2K25]</span>
-              <span class="pill-arrow">↗</span>
-            </button>
-            <button class="lab-tag-pill" onclick="filterTag(this)">
-              <span class="pill-num">03 //</span>
-              <span class="pill-name">[FABLAB - WEB DEV]</span>
-              <span class="pill-arrow">↗</span>
-            </button>
-            <button class="lab-tag-pill" onclick="filterTag(this)">
-              <span class="pill-num">04 //</span>
-              <span class="pill-name">[JAGDAMBA ELECTRICALS]</span>
-              <span class="pill-arrow">↗</span>
-            </button>
-            <button class="lab-tag-pill" onclick="filterTag(this)">
-              <span class="pill-num">05 //</span>
-              <span class="pill-name">[NXT WAVE - GEN AI MODEL]</span>
-              <span class="pill-arrow">↗</span>
-            </button>
-            <button class="lab-tag-pill" onclick="filterTag(this)">
-              <span class="pill-num">06 //</span>
-              <span class="pill-name">[HACKTOBERFEST '24]</span>
-              <span class="pill-arrow">↗</span>
-            </button>
-            <button class="lab-tag-pill" onclick="filterTag(this)">
-              <span class="pill-num">07 //</span>
-              <span class="pill-name">[MS-CIT - 93% GRADE]</span>
-              <span class="pill-arrow">↗</span>
-            </button>
-          </div>
         </div>
 
         <div class="lab-cards-stage reveal-media">
           <div id="certificatesCarouselRoot" class="certificates-carousel-container"></div>
         </div>
 
+      </div>
+
+      <!-- AWARDS: medal block, part of chapter 06, directly below the certificates board
+         ========================================================== -->
+      <div class="prize-section">
+        <canvas class="prize-canvas" aria-hidden="true"></canvas>
+
+        <div class="site-container">
+          <div class="prize-stage">
+            <div class="prize-medal">
+              <div class="prize-core" id="prizeCore">
+                <div class="prize-glow prize-anim"></div>
+                <div class="prize-pulse prize-anim"></div>
+                <div class="prize-pulse p2 prize-anim"></div>
+                <svg class="prize-svg" id="prizeSvg" viewBox="-220 -12 440 552" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="prizeRed" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#ff8a8a"/>
+                      <stop offset=".3" stop-color="#d40000"/>
+                      <stop offset=".55" stop-color="#5c0000"/>
+                      <stop offset=".78" stop-color="#ff2b2b"/>
+                      <stop offset="1" stop-color="#6e0000"/>
+                    </linearGradient>
+                    <linearGradient id="prizeMetal" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#fff"/>
+                      <stop offset=".5" stop-color="#999"/>
+                      <stop offset="1" stop-color="#444"/>
+                    </linearGradient>
+                    <radialGradient id="prizeDisc" cx="50%" cy="35%" r="70%">
+                      <stop offset="0" stop-color="#262626"/>
+                      <stop offset="1" stop-color="#030303"/>
+                    </radialGradient>
+                    <linearGradient id="prizeGloss" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
+                      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="prizeSweep" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                      <stop offset=".5" stop-color="#fff" stop-opacity=".75"/>
+                      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                    </linearGradient>
+                    <clipPath id="prizeClip"><circle cx="200" cy="190" r="150"/></clipPath>
+                  </defs>
+                  <!-- STRING: the whole rope is this group. The physics only reads the node list,
+                       so another string style can replace this group and drawString() alone. -->
+                  <g class="prize-string" id="prizeString">
+                  <path id="prizeLA" d="M-11 6 L0 196" fill="none" stroke="#2a0000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path id="prizeLB" d="M-11 6 L0 196" fill="none" stroke="#b01010" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+                  <path id="prizeRA" d="M11 6 L0 196" fill="none" stroke="#2a0000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path id="prizeRB" d="M11 6 L0 196" fill="none" stroke="#b01010" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+                  </g>
+                  <rect x="-16" y="0" width="32" height="12" rx="3" fill="url(#prizeMetal)" stroke="#ffb3b3" stroke-width="1"/>
+                  <g id="prizeMedal" transform="translate(0 196) rotate(0) translate(0 126)">
+                    <g transform="scale(0.75) translate(-200 -190)">
+                      <path d="M142,296 L180,296 L162,420 L122,406 Z" fill="url(#prizeRed)"/>
+                      <path d="M258,296 L220,296 L238,420 L278,406 Z" fill="url(#prizeRed)"/>
+                      <rect x="186" y="22" width="28" height="22" rx="4" fill="url(#prizeMetal)" stroke="#ffb3b3" stroke-width="1"/>
+                      <circle cx="200" cy="190" r="150" fill="url(#prizeRed)"/>
+                      <circle cx="200" cy="190" r="150" fill="none" stroke="#2e0000" stroke-width="4"/>
+                      <circle cx="200" cy="190" r="134" fill="none" stroke="#ffb3b3" stroke-width="2.5" opacity=".45"/>
+                      <circle cx="200" cy="190" r="120" fill="url(#prizeDisc)"/>
+                      <circle cx="200" cy="190" r="100" fill="none" stroke="#ff2a2a" stroke-width="3.5" stroke-dasharray="9 8"/>
+                      <g>
+                        <polygon points="200,190 200,110 220,162.5" fill="#ff3a3a"/>
+                        <polygon points="200,190 220,162.5 276.1,165.3" fill="#c40000"/>
+                        <polygon points="200,190 276.1,165.3 232.3,200.5" fill="#ff1f1f"/>
+                        <polygon points="200,190 232.3,200.5 247,254.7" fill="#7a0000"/>
+                        <polygon points="200,190 247,254.7 200,224" fill="#e60000"/>
+                        <polygon points="200,190 200,224 153,254.7" fill="#ff5c5c"/>
+                        <polygon points="200,190 153,254.7 167.7,200.5" fill="#940000"/>
+                        <polygon points="200,190 167.7,200.5 123.9,165.3" fill="#ff2a2a"/>
+                        <polygon points="200,190 123.9,165.3 180,162.5" fill="#b80000"/>
+                        <polygon points="200,190 180,162.5 200,110" fill="#ff8080"/>
+                      </g>
+                      <circle cx="200" cy="190" r="150" fill="url(#prizeGloss)"/>
+                      <g clip-path="url(#prizeClip)">
+                        <g transform="rotate(26 200 190)">
+                          <rect class="prize-shine-rect prize-anim" x="110" y="-70" width="60" height="540" fill="url(#prizeSweep)"/>
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="prize-copy">
+              <span class="prize-stamp">WINNER</span>
+              <h3 class="prize-big">
+                <span class="prize-line l1"><span style="--d: 0.25s">BEST</span></span>
+                <span class="prize-line l2"><span style="--d: 0.4s">PORTFOLIO</span></span>
+                <span class="prize-line l3"><span style="--d: 0.55s">AWARD</span></span>
+              </h3>
+              <p class="prize-by">Best Portfolio Award &middot; by <b>Arise</b></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="prize-ribbon" aria-hidden="true">
+          <div class="prize-ribbon-track prize-anim">
+            <div class="prize-ribbon-grp">
+              <span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span>
+            </div>
+            <div class="prize-ribbon-grp">
+              <span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span><span>WINNER • BEST PORTFOLIO • ARISE •</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -4315,12 +4564,13 @@
           <div id="contactStep1" class="contact-step-block">
             <div class="font-mono text-red" style="font-size: 13px; margin-bottom: 8px;">&gt; STEP 01: SENDER IDENTIFICATION</div>
             <form id="emailForm" onsubmit="handleEmailStep(event)" class="contact-form-grid">
+              <label for="userEmail" class="sr-only">Your email address</label>
               <input 
                 type="email" 
                 required
                 id="userEmail"
                 class="site-input" 
-                placeholder="ENTER YOUR EMAIL ADDRESS &amp; PRESS ENTER..."
+                placeholder="ENTER EMAIL &amp; PRESS ENTER..."
                 autocomplete="off"
               />
               <button type="submit" class="btn-boxed" style="font-size: 15px;">
@@ -4333,7 +4583,7 @@
           <div id="contactStep2" class="contact-step-block" style="display: none; margin-top: 10px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
               <div class="font-mono text-red" style="font-size: 13px;">
-                &gt; STEP 02: COMPOSE MESSAGE DIRECTLY TO <span class="text-white">yashnemane28@gmail.com</span>
+                &gt; STEP 02: COMPOSE MESSAGE DIRECTLY TO <span class="text-white">yashnemane2005@gmail.com</span>
               </div>
               <div class="font-mono" style="font-size: 12px; color: #FFFFFF; background: rgba(255,0,0,0.15); border: 1px solid var(--primary); padding: 3px 8px;">
                 FROM: <span id="confirmedEmailBadge" class="text-red"></span> 
@@ -4342,6 +4592,7 @@
             </div>
 
             <form id="messageForm" onsubmit="handleFinalSend(event)">
+              <label for="userMessage" class="sr-only">Your message</label>
               <textarea 
                 id="userMessage" 
                 required 
@@ -4351,19 +4602,19 @@
               ></textarea>
               <div style="display: flex; justify-content: flex-start; align-items: center; margin-top: 14px; flex-wrap: wrap; gap: 12px;">
                 <button type="submit" class="btn-boxed" style="font-size: 16px;">
-                  [SEND MESSAGE TO EMAIL]
+                  [OPEN MAIL APP &gt;]
                 </button>
               </div>
             </form>
           </div>
 
           <div class="send-status font-mono" id="sendStatus">
-            &gt; TRANSMISSION DIRECTED TO yashnemane28@gmail.com! EMAIL BUFFER DISPATCHED.
+            &gt; OPENING YOUR MAIL APP... PRESS SEND THERE. NOTHING IS SENT UNTIL YOU PRESS SEND.
           </div>
         </div>
 
         <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 32px;" class="font-mono text-muted reveal-item">
-          <div>DIRECT EMAIL: <a href="mailto:yashnemane28@gmail.com" class="text-red" style="text-decoration:none;">yashnemane28@gmail.com</a></div>
+          <div>DIRECT EMAIL: <a href="mailto:yashnemane2005@gmail.com" class="text-red" style="text-decoration:none;">yashnemane2005@gmail.com</a></div>
           <div>PHONE: <span class="text-white">+91 80871 89936</span></div>
           <div>BASE: <span class="text-white">MAHARASHTRA, INDIA</span></div>
           <div>AVAILABILITY: <span class="text-white">OPEN FOR INTERNSHIPS &amp; COLLABORATION</span></div>
@@ -4408,10 +4659,10 @@
         </div>
 
         <div class="footer-links">
-          <a href="mailto:yashnemane28@gmail.com" class="footer-link">email</a>
+          <a href="mailto:yashnemane2005@gmail.com" class="footer-link">email</a>
           <a href="tel:+918087189936" class="footer-link">phone</a>
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer-link">github</a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-link">linkedin</a>
+          <a href="https://github.com/heyshoya" target="_blank" rel="noopener noreferrer" class="footer-link">github</a>
+          <a href="https://www.linkedin.com/in/yash-nemane-98709b450" target="_blank" rel="noopener noreferrer" class="footer-link">linkedin</a>
         </div>
       </div>
 
@@ -4435,12 +4686,12 @@
     </div>
     <div class="terminal-logs" id="terminalLogs">
       <div><strong>[EDUCATION]</strong> B.E. Electrical (3rd Year Pursuing) — Shri Sant Gajanan Maharaj College of Engineering, Shegaon (CGPA: 7.09)</div>
-      <div><strong>[TRAINING]</strong> Transformer Repair &amp; Maintenance Trainee (Jagadamba Electronics / Shivaji Industries)</div>
+      <div><strong>[TRAINING]</strong> Transformer Repair &amp; Maintenance Trainee (Jagdamba Electricals / Shivaji Industries)</div>
       <div><strong>[INTERNSHIPS]</strong> Shubham Electronics (3 Mos - Electrical Circuits) • Yash Industries (2 Mos - MIDC Machine Operations)</div>
       <div><strong>[CORE PROJECTS]</strong> Solar UV Agri System (Future of Agriculture) • Remote Farm Automation (ESP32/IoT)</div>
       <div><strong>[TOOLKIT]</strong> Arduino, ESP32, Python, MATLAB, Simulink, AutoCAD, Fusion 360, Web Dev, EV Basics</div>
-      <div><strong>[EXPERIENCE &amp; CERTIFICATION]</strong> E-Cell Tech Head • NxtWave - Gen AI Chatbot • Hacktoberfest • MS-CIT 93% • 5+ Hackathons Volunteered</div>
-      <div style="margin-top:10px; color:#FFFFFF;">&gt; Press `~` or click [PROFILE_LOG] anytime to view this dossier.</div>
+      <div><strong>[EXPERIENCE &amp; CERTIFICATION]</strong> E-Cell Tech Head • NxtWave - Gen AI Chatbot • MS-CIT 93% • 5+ Hackathons Volunteered</div>
+      <div style="margin-top:10px; color:#FFFFFF;">&gt; Press ~ or click [PROFILE_LOG] anytime to view this dossier.</div>
     </div>
   </div>
 
@@ -5459,7 +5710,7 @@
       }, { passive: true });
 
       document.addEventListener('mouseover', (e) => {
-        if (e.target && e.target.closest('a, button, input, .display-card, .work-item, .intern-card')) {
+        if (e.target && e.target.closest('a, button, input, .cert-stage, .work-item, .intern-card')) {
           cursor.classList.add('active');
         } else {
           cursor.classList.remove('active');
@@ -5522,7 +5773,7 @@
       const messageVal = messageInput.value.trim();
       if (!messageVal) return;
 
-      const targetEmail = 'yashnemane28@gmail.com';
+      const targetEmail = 'yashnemane2005@gmail.com';
       const subject = encodeURIComponent(`Portfolio Inquiry from ${currentSenderEmail}`);
       const body = encodeURIComponent(`From: ${currentSenderEmail}\n\nMessage:\n${messageVal}\n\n---\nSent via Yash Suresh Nemane Portfolio`);
 
@@ -5531,9 +5782,9 @@
 
       const status = document.getElementById('sendStatus');
       status.style.display = 'block';
-      status.innerHTML = `&gt; TRANSMISSION DIRECTED TO ${targetEmail}! SENDER: [${currentSenderEmail}].`;
+      status.innerHTML = `&gt; OPENING YOUR MAIL APP TO ${targetEmail}... PRESS SEND THERE. NOTHING IS SENT UNTIL YOU PRESS SEND. IF NO MAIL APP OPENS, WRITE TO ${targetEmail} DIRECTLY.`;
 
-      logTerminal(`[DISPATCH] Message sent to ${targetEmail} from ${currentSenderEmail}`);
+      logTerminal(`[MAIL] Opened mail app for ${targetEmail} from ${currentSenderEmail}`);
       try { window.dispatchEvent(new CustomEvent('portfolio-sent')); } catch (_) {}
     }
 
@@ -5557,7 +5808,7 @@
         badge: "SPEC // INT-01",
         tag: "// INDUSTRIAL TRAINEE",
         title: "TRANSFORMER REPAIR & MAINTENANCE",
-        company: "JAGADAMBA ELECTRONICS (SHIVAJI INDUSTRIES)",
+        company: "JAGDAMBA ELECTRICALS (SHIVAJI INDUSTRIES)",
         image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
         desc: "Intensive industrial training in high-voltage transformer repair and maintenance, gaining direct practical exposure to real power distribution equipment, core construction, and electrical fault diagnostics.",
         bullets: [
@@ -5567,7 +5818,7 @@
         ],
         specs: [
           { k: "ROLE", v: "Industrial Trainee" },
-          { k: "ORGANIZATION", v: "Jagadamba Electronics" },
+          { k: "ORGANIZATION", v: "Jagdamba Electricals" },
           { k: "DOMAIN", v: "High-Voltage Power Equipment" },
           { k: "STATUS", v: "Vocational Certified" }
         ]
@@ -8555,6 +8806,482 @@
   })();
   </script>
 
+  <script>
+    /* AWARDS: confetti. Runs only while the block is on screen. One volley of bursts
+       from several points on first view; a smaller burst when the medal is released hard.
+       Reduced motion: everything shows static, no canvas. */
+    (function () {
+      var section = document.querySelector('.prize-section');
+      if (!section) return;
+      var core = section.querySelector('#prizeCore');
+      var canvas = section.querySelector('.prize-canvas');
+      var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window) || !ctx || !core) {
+        section.classList.add('is-in', 'is-live');
+        return;
+      }
+      var COLORS = ['#FF0000', '#FF0000', '#FF2A2A', '#FFFFFF', '#FFFFFF', '#FFFFFF', '#B00000'];
+      var GRAVITY = 900, DRAG = 2.0, MAX = 420;
+      var LIFE_MIN = 2.2, LIFE_MAX = 3.4;
+      var particles = [];
+      var raf = 0, live = false, fired = false, w = 0, h = 0, sh = 0, dpr = 1, last = 0;
+      var timers = [];
+      // the canvas starts UP px above the block (see .prize-canvas in the CSS), so bursts
+      // can rise over the certificates board; all canvas y values include this offset
+      var UP = 480;
+
+      function size() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = section.clientWidth;
+        sh = section.clientHeight;
+        h = sh + UP;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      // SVG coordinates of the medal artwork -> canvas coordinates
+      function fromSvg(sx, sy) {
+        var sr = section.getBoundingClientRect();
+        var cr = core.getBoundingClientRect();
+        return {
+          x: cr.left - sr.left + ((sx + 220) / 440) * cr.width,
+          y: UP + cr.top - sr.top + ((sy + 12) / 552) * cr.height
+        };
+      }
+
+      function spawn(x, y, count, speed) {
+        count = Math.min(count, MAX - particles.length);
+        for (var i = 0; i < count; i++) {
+          var a = Math.random() * Math.PI * 2;
+          var s = speed * (0.45 + Math.random() * 0.75);
+          var spark = Math.random() < 0.3;
+          particles.push({
+            x: x, y: y,
+            vx: Math.cos(a) * s,
+            vy: Math.sin(a) * s - speed * 0.35,
+            rot: Math.random() * 6.28,
+            vr: (Math.random() - 0.5) * 14,
+            flip: Math.random() * 6.28,
+            vf: 6 + Math.random() * 8,
+            wd: spark ? 2.5 + Math.random() * 1.5 : 5 + Math.random() * 5,
+            ht: spark ? 7 + Math.random() * 6 : 8 + Math.random() * 7,
+            c: COLORS[(Math.random() * COLORS.length) | 0],
+            life: 0,
+            max: LIFE_MIN + Math.random() * (LIFE_MAX - LIFE_MIN)
+          });
+        }
+        start();
+      }
+
+      function volley() {
+        size();
+        var m = fromSvg(0, 300);
+        var k = w < 768 ? 0.6 : 1;
+        var bursts = [
+          { x: m.x, y: m.y, n: 90, speed: 620, at: 0 },
+          { x: w * 0.1, y: UP + sh * 0.12, n: 40, speed: 520, at: 160 },
+          { x: w * 0.9, y: UP + sh * 0.14, n: 40, speed: 520, at: 300 },
+          { x: w * 0.08, y: UP + sh * 0.86, n: 34, speed: 480, at: 460 },
+          { x: w * 0.92, y: UP + sh * 0.84, n: 34, speed: 480, at: 600 },
+          { x: w * 0.5, y: UP - 20, n: 26, speed: 460, at: 240 },
+          { x: m.x, y: m.y, n: 60, speed: 760, at: 900 }
+        ];
+        bursts.forEach(function (b) {
+          timers.push(setTimeout(function () {
+            spawn(b.x, b.y, Math.round(b.n * k), b.speed);
+          }, b.at));
+        });
+      }
+
+      // medal released hard: a small puff from the medal itself
+      section.addEventListener('prize-release', function (e) {
+        if (!fired) return;
+        var d = e.detail;
+        var p = fromSvg(d.x, d.y);
+        spawn(p.x, p.y, Math.round(24 + 40 * d.power), 380 + 260 * d.power);
+      });
+
+      function start() {
+        if (!raf && live && particles.length) {
+          last = 0;
+          raf = requestAnimationFrame(tick);
+        }
+      }
+
+      function tick(t) {
+        raf = 0;
+        if (!live) return;
+        if (!last) last = t;
+        var dt = Math.min((t - last) / 1000, 0.05);
+        last = t;
+        ctx.clearRect(0, 0, w, h);
+        var keep = 0, i, p, k, a;
+        for (i = 0; i < particles.length; i++) {
+          p = particles[i];
+          p.life += dt;
+          if (p.life > p.max || p.y > h + 40) continue;
+          p.vy += GRAVITY * dt;
+          k = Math.exp(-DRAG * dt);
+          p.vx *= k;
+          p.vy *= k;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vr * dt;
+          p.flip += p.vf * dt;
+          a = p.life > p.max * 0.55 ? Math.max(0, 1 - (p.life - p.max * 0.55) / (p.max * 0.45)) : 1;
+          ctx.save();
+          ctx.globalAlpha = a;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.scale(1, Math.cos(p.flip));
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.wd / 2, -p.ht / 2, p.wd, p.ht);
+          ctx.restore();
+          particles[keep++] = p;
+        }
+        particles.length = keep;
+        if (particles.length) raf = requestAnimationFrame(tick);
+      }
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            live = true;
+            section.classList.add('is-live');
+            start();
+            if (e.intersectionRatio >= 0.2) {
+              section.classList.add('is-in');
+              if (!fired) {
+                fired = true;
+                timers.push(setTimeout(volley, 480));
+              }
+            }
+          } else {
+            live = false;
+            section.classList.remove('is-live');
+          }
+        });
+      }, { threshold: [0, 0.2] });
+      io.observe(section);
+
+      window.addEventListener('resize', function () {
+        if (fired) size();
+      });
+    })();
+  </script>
+  <script>
+  /* AWARDS: medal hanging on two verlet strands that meet in a small V at the bail.
+     rAF runs only while the block is on screen and sleeps when still.
+     Reduced motion keeps the static hang (no loop, no drag). */
+  (function () {
+    var section = document.querySelector('.prize-section');
+    var core = document.getElementById('prizeCore');
+    var svg = document.getElementById('prizeSvg');
+    var medal = document.getElementById('prizeMedal');
+    var strandEls = [
+      [document.getElementById('prizeLA'), document.getElementById('prizeLB')],
+      [document.getElementById('prizeRA'), document.getElementById('prizeRB')]
+    ];
+    if (!section || !core || !svg || !medal || !strandEls[0][0] || !strandEls[1][0]) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var PIV_Y = 6, N = 6, L = 190, MEDAL_OFF = 126, SPREAD = 11;
+    var SEG = Math.sqrt(SPREAD * SPREAD + L * L) / N;
+    // calm, heavy hang: light entry nudge (~7 deg), strong damping, scroll only breezes it
+    var G = 2600, DAMP = 2.6, SUB = 1 / 120, ITER = 4;
+    var MEDAL_K = 14, MEDAL_C = 5.5, W_MEDAL = 0.35;
+    var WIND_K = 0.1, WIND_MAX = 160, KICK = 200, V_MAX = 1800;
+    var REST_V = 2, REST_ANG = 0.002, REST_FRAMES = 90;
+
+    // two strands: each runs from a point on the top bar to the shared bail node
+    var last = { x: 0, y: PIV_Y + L, px: 0, py: PIV_Y + L, w: W_MEDAL };
+    var pts = [last], chains = [[], []], c, k, t, node, sx;
+    for (c = 0; c < 2; c++) {
+      sx = c ? SPREAD : -SPREAD;
+      for (k = 0; k <= N; k++) {
+        if (k === N) { chains[c].push(last); continue; }
+        t = k / N;
+        node = { x: sx * (1 - t), y: PIV_Y + t * L, w: k === 0 ? 0 : 1 };
+        node.px = node.x; node.py = node.y;
+        chains[c].push(node);
+        if (node.w) pts.push(node);
+      }
+    }
+    var ang = 0, angV = 0, windX = 0, scrollV = 0, prevY = 0;
+    var acc = 0, lastT = 0, quiet = 0, kickDir = 1;
+    var held = false, touching = false, grabDX = 0, grabDY = 0, pendX = 0, pendY = 0;
+    var samples = [];
+    var visible = false, running = false;
+
+    function f(v) { return v.toFixed(2); }
+
+    function stepPhysics(h) {
+      var h2 = h * h, d = 1 - DAMP * h;
+      var ax = windX * h2, ay = G * h2, i, p, vx, vy, it, a, b, dx, dy, dist, ws, corr, cc, k2;
+      for (i = 0; i < pts.length; i++) {
+        p = pts[i];
+        if (!p.w) continue;
+        vx = (p.x - p.px) * d;
+        vy = (p.y - p.py) * d;
+        p.px = p.x; p.py = p.y;
+        p.x += vx + ax;
+        p.y += vy + ay;
+      }
+      for (it = 0; it < ITER; it++) {
+        for (cc = 0; cc < 2; cc++) {
+          for (k2 = 0; k2 < N; k2++) {
+            a = chains[cc][k2]; b = chains[cc][k2 + 1];
+            dx = b.x - a.x; dy = b.y - a.y;
+            dist = Math.sqrt(dx * dx + dy * dy) || 1e-9;
+            ws = a.w + b.w;
+            if (ws === 0) continue;
+            corr = (dist - SEG) / dist / ws;
+            if (a.w) { a.x += dx * corr * a.w; a.y += dy * corr * a.w; }
+            if (b.w) { b.x -= dx * corr * b.w; b.y -= dy * corr * b.w; }
+          }
+        }
+      }
+      // the medal turns to follow the mean direction of its two strands
+      var target = Math.atan2(-last.x, last.y - PIV_Y);
+      angV += ((target - ang) * MEDAL_K - angV * MEDAL_C) * h;
+      ang += angV * h;
+    }
+
+    function applyHeld(tx, ty) {
+      var dx = tx, dy = ty - PIV_Y;
+      if (dx > 170) dx = 170; else if (dx < -170) dx = -170;
+      var r = Math.sqrt(dx * dx + dy * dy), maxR = 0.94 * L;
+      if (r > maxR) { dx *= maxR / r; dy *= maxR / r; }
+      last.x = dx; last.y = PIV_Y + dy;
+      last.px = last.x; last.py = last.y;
+    }
+
+    function ropeD(ch) {
+      var d = 'M' + f(ch[0].x) + ' ' + f(ch[0].y), k, mx, my;
+      for (k = 1; k < N; k++) {
+        mx = (ch[k].x + ch[k + 1].x) / 2;
+        my = (ch[k].y + ch[k + 1].y) / 2;
+        d += 'Q' + f(ch[k].x) + ' ' + f(ch[k].y) + ' ' + f(mx) + ' ' + f(my);
+      }
+      return d + 'L' + f(last.x) + ' ' + f(last.y);
+    }
+
+    // STRING: the only code that draws the strands. Replace this (and the string group in
+    // the markup) to change the string style; the physics only reads the node chains.
+    function drawString() {
+      for (var s = 0; s < 2; s++) {
+        var d = ropeD(chains[s]);
+        strandEls[s][0].setAttribute('d', d);
+        strandEls[s][1].setAttribute('d', d);
+      }
+    }
+
+    function render() {
+      drawString();
+      medal.setAttribute('transform', 'translate(' + f(last.x) + ' ' + f(last.y) +
+        ') rotate(' + (ang * 180 / Math.PI).toFixed(2) + ') translate(0 ' + MEDAL_OFF + ')');
+    }
+
+    function toSvg(cx, cy) {
+      var m = svg.getScreenCTM();
+      if (!m) return null;
+      var p = new DOMPoint(cx, cy).matrixTransform(m.inverse());
+      return { x: p.x, y: p.y };
+    }
+
+    function hitMedal(p) {
+      var mx = last.x - Math.sin(ang) * MEDAL_OFF, my = last.y + Math.cos(ang) * MEDAL_OFF;
+      var dx = p.x - mx, dy = p.y - my;
+      if (dx * dx + dy * dy <= 130 * 130) return true;
+      for (var s = 0; s < 2; s++) {
+        var a = chains[s][N - 1], sx = last.x - a.x, sy = last.y - a.y;
+        var t = ((p.x - a.x) * sx + (p.y - a.y) * sy) / ((sx * sx + sy * sy) || 1);
+        t = Math.max(0, Math.min(1, t));
+        var qx = a.x + sx * t - p.x, qy = a.y + sy * t - p.y;
+        if (qx * qx + qy * qy <= 22 * 22) return true;
+      }
+      return false;
+    }
+
+    function pushSample(now) {
+      samples.push({ t: now, x: last.x, y: last.y });
+      while (samples.length > 2 && now - samples[0].t > 150) samples.shift();
+    }
+
+    function beginGrab(p) {
+      held = true;
+      grabDX = p.x - last.x; grabDY = p.y - last.y;
+      pendX = last.x; pendY = last.y;
+      last.w = 0;
+      samples.length = 0;
+      quiet = 0;
+      wake();
+    }
+
+    function moveGrab(p) {
+      pendX = p.x - grabDX; pendY = p.y - grabDY;
+    }
+
+    function release() {
+      if (!held) return;
+      held = false;
+      var v = { x: 0, y: 0 }, a, b, s, dt, sp;
+      if (samples.length > 1) {
+        b = samples[samples.length - 1];
+        a = samples[0];
+        for (s = 0; s < samples.length; s++) {
+          if (b.t - samples[s].t <= 100) { a = samples[s]; break; }
+        }
+        dt = (b.t - a.t) / 1000;
+        if (dt > 0.004) { v.x = (b.x - a.x) / dt; v.y = (b.y - a.y) / dt; }
+      }
+      sp = Math.sqrt(v.x * v.x + v.y * v.y);
+      if (sp > V_MAX) { v.x *= V_MAX / sp; v.y *= V_MAX / sp; }
+      if (sp > 700) {
+        // hard release: the confetti listens for this and puffs a little from the medal
+        section.dispatchEvent(new CustomEvent('prize-release', { detail: {
+          x: last.x - Math.sin(ang) * MEDAL_OFF,
+          y: last.y + Math.cos(ang) * MEDAL_OFF,
+          power: Math.min(1, sp / 1600)
+        } }));
+      }
+      samples.length = 0;
+      last.w = W_MEDAL;
+      last.px = last.x - v.x * SUB;
+      last.py = last.y - v.y * SUB;
+      quiet = 0;
+      wake();
+    }
+
+    function kick() {
+      kickDir = -kickDir;
+      for (var i = 0; i < pts.length; i++) {
+        if (pts[i].w) pts[i].px -= kickDir * KICK * SUB;
+      }
+      quiet = 0;
+      wake();
+    }
+
+    function wake() {
+      if (!visible || running) return;
+      running = true;
+      lastT = 0;
+      acc = 0;
+      prevY = window.scrollY;
+      scrollV = 0;
+      requestAnimationFrame(frame);
+    }
+
+    function frame(t) {
+      if (!visible) { running = false; return; }
+      var dt = lastT ? Math.min((t - lastT) / 1000, 1 / 20) : SUB;
+      lastT = t;
+
+      // scroll speed becomes a sideways wind on the strands
+      var sy = window.scrollY;
+      var rawV = dt > 0 ? (sy - prevY) / dt : 0;
+      prevY = sy;
+      scrollV += (rawV - scrollV) * 0.2;
+      windX = Math.max(-WIND_MAX, Math.min(WIND_MAX, scrollV * WIND_K));
+
+      if (held) applyHeld(pendX, pendY);
+      acc += dt;
+      while (acc >= SUB) { stepPhysics(SUB); acc -= SUB; }
+      if (held) pushSample(performance.now());
+      render();
+
+      // sleep once everything is still
+      if (!held) {
+        var moving = false, k, p;
+        for (k = 0; k < pts.length; k++) {
+          p = pts[k];
+          if (!p.w) continue;
+          if (Math.abs(p.x - p.px) + Math.abs(p.y - p.py) > REST_V * SUB) { moving = true; break; }
+        }
+        var still = !moving && Math.abs(angV) < 0.02 && Math.abs(ang) < REST_ANG &&
+          Math.abs(windX) < 1 && Math.abs(scrollV) < 1;
+        quiet = still ? quiet + 1 : 0;
+        if (quiet > REST_FRAMES) { running = false; return; }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function setVisible(on) {
+      visible = on;
+      if (!on) {
+        touching = false;
+        core.style.cursor = '';
+        if (held) release();
+        return;
+      }
+      kick();
+    }
+
+    // mouse and pen: pointer events with capture
+    core.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' || e.button > 0 || !visible) return;
+      var p = toSvg(e.clientX, e.clientY);
+      if (!p || !hitMedal(p)) return;
+      e.preventDefault();
+      try { core.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      core.style.cursor = 'grabbing';
+      beginGrab(p);
+    });
+    core.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      var p = toSvg(e.clientX, e.clientY);
+      if (!p) return;
+      if (held) { moveGrab(p); return; }
+      core.style.cursor = hitMedal(p) ? 'grab' : '';
+    });
+    function endPointer(e) {
+      if (e.pointerType === 'touch' || !held) return;
+      core.style.cursor = '';
+      release();
+    }
+    core.addEventListener('pointerup', endPointer);
+    core.addEventListener('pointercancel', endPointer);
+
+    // touch: only a touch that starts on the medal blocks page scroll
+    core.addEventListener('touchstart', function (e) {
+      if (!visible || e.touches.length !== 1) return;
+      var t = e.touches[0];
+      var p = toSvg(t.clientX, t.clientY);
+      if (!p || !hitMedal(p)) return;
+      e.preventDefault();
+      touching = true;
+      beginGrab(p);
+    }, { passive: false });
+    core.addEventListener('touchmove', function (e) {
+      if (!touching || !e.touches.length) return;
+      e.preventDefault();
+      var p = toSvg(e.touches[0].clientX, e.touches[0].clientY);
+      if (p) moveGrab(p);
+    }, { passive: false });
+    function endTouch() {
+      if (!touching) return;
+      touching = false;
+      release();
+    }
+    core.addEventListener('touchend', endTouch);
+    core.addEventListener('touchcancel', endTouch);
+
+    window.addEventListener('scroll', wake, { passive: true });
+
+    render();
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        var on = entries[entries.length - 1].isIntersecting;
+        if (on !== visible) setVisible(on);
+      }, { threshold: 0.15 });
+      io.observe(core);
+    } else {
+      setVisible(true);
+    }
+  })();
+  </script>
   <script type="module" src="/src/certificates.jsx"></script>
 <!-- FIT_FIX_APPLIED -->
 <!-- REMOVE_PATCH_APPLIED -->
