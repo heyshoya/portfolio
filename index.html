@@ -2659,8 +2659,7 @@
       letter-spacing: 0.004em;
     }
     /* All four section headings share one size: the Toolkit heading's (.statement-big). */
-    .statement-big, .works-title, .lab-huge-title { font-size: clamp(46px, 8.4vw, 140px); }
-    .contact-title { font-size: clamp(76px, 17vw, 280px); }
+    .statement-big, .works-title, .lab-huge-title, .contact-title { font-size: clamp(46px, 8.4vw, 140px); }
     .statement-big .red, .works-title span.red, .contact-title span.red { color: var(--primary); }
     .t-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.06em; margin-bottom: -0.06em; }
     .t-wi { display: inline-block; transform: translateY(108%); transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(var(--wi, 0) * 70ms); }
@@ -2798,8 +2797,7 @@
       .chapter-hud { left: 2px; font-size: 8px; }
       .chapter-hud .hud-line { height: 60px; }
       [data-chapter]::before { font-size: 34vw; top: 14px; opacity: 0.8; }
-      .statement-big, .works-title, .lab-huge-title { font-size: clamp(42px, 13vw, 90px); }
-      .contact-title { font-size: clamp(66px, 22vw, 160px); }
+      .statement-big, .works-title, .lab-huge-title, .contact-title { font-size: clamp(42px, 13vw, 90px); }
     }
 
     /* ================= FIELD LAB (projects) ================= */
@@ -2947,7 +2945,7 @@
     }
 /* ===== CARDS v2 ===== */
     /* =====================================================================
-       CARDS v2 : blueprint tickets, liquid clip-path morph, live models
+       CARDS v2 : blueprint tickets, blueprint reveal, live models
        ===================================================================== */
     @font-face {
       font-family: "OswaldEngr";
@@ -3487,23 +3485,22 @@
       .pj, .pj *, .pj *::before { transition: none !important; animation: none !important; }
     }
 
-    /* ---------- overlay: liquid morph panel ---------- */
+    /* ---------- overlay: plain fade in and out, then the blueprint reveal ---------- */
     html.cx-open { overflow: hidden !important; scrollbar-gutter: stable; }
     .cx { position: fixed; inset: 0; z-index: 100000; display: none; }
     .cx.on { display: block; }
-    .cx-veil { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.74); opacity: 0; transition: opacity 0.5s; }
+    .cx-veil { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.74); opacity: 0; transition: opacity 0.4s ease; }
     .cx.vis .cx-veil { opacity: 1; }
-    .cx-edge { position: absolute; inset: 0; background: linear-gradient(120deg, #b00000, #ff1f1f 50%, #7a0000); filter: drop-shadow(0 0 18px rgba(255,0,0,0.55)); }
     .cx-panel {
       position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden;
+      opacity: 0; transition: opacity 0.35s ease;
       background:
         radial-gradient(90% 60% at 80% 10%, rgba(255, 0, 0, 0.1), transparent 70%),
         linear-gradient(rgba(255, 0, 0, 0.04) 1px, transparent 1px) 0 0 / 44px 44px,
         linear-gradient(90deg, rgba(255, 0, 0, 0.04) 1px, transparent 1px) 0 0 / 44px 44px,
         #050505;
     }
-    .cx-ghost { position: fixed !important; margin: 0 !important; transform: none !important; transition: none !important; pointer-events: none !important; z-index: 100001; opacity: 1; visibility: visible !important; clip-path: none !important; filter: none !important; }
-    .cx-ghost .card-scan { display: none; }
+    .cx.vis .cx-panel { opacity: 1; }
 
     .cx-bar { flex: none; display: flex; align-items: center; gap: 16px; height: 60px; padding: 0 clamp(14px, 3vw, 36px); border-bottom: 1px solid var(--border-red); background: rgba(0, 0, 0, 0.5); }
     .cx-count { font-family: var(--font-family); font-size: 12px; letter-spacing: 0.2em; color: var(--text-muted); }
@@ -3553,56 +3550,73 @@
     .cx-stage::before { left: -1px; top: -1px; border-width: 2px 0 0 2px; }
     .cx-stage::after { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
     #cxCv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
-    .cx-cap { position: absolute; left: 14px; top: 12px; z-index: 2; font-family: var(--font-family); font-size: 11px; letter-spacing: 0.18em; color: var(--text-muted); text-transform: uppercase; pointer-events: none; }
-    .cx-cap b { color: var(--primary); font-weight: 400; }
-    .cx-hint { position: absolute; right: 14px; top: 12px; z-index: 2; font-family: var(--font-family); font-size: 10px; letter-spacing: 0.16em; color: rgba(255, 255, 255, 0.4); pointer-events: none; text-transform: uppercase; }
+    .cx-block { margin: 0 0 18px; padding: 14px 16px; border: 1px solid var(--border-red); background: rgba(0, 0, 0, 0.45); }
+    .cx-block h4 { margin: 0 0 8px; font-family: var(--font-family); font-weight: 400; font-size: 10px; letter-spacing: 0.2em; color: var(--text-muted); text-transform: uppercase; }
+    .cx-block p { margin: 0; font-family: var(--font-serif); font-size: 14.5px; line-height: 1.5; color: #d6d6d6; }
+    .cx-pts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .cx-pts li { position: relative; padding-left: 22px; font-family: var(--font-serif); font-size: 14.5px; line-height: 1.5; color: #d6d6d6; }
+    .cx-pts li::before { content: ">"; position: absolute; left: 0; top: 0; font-family: var(--font-family); color: var(--primary); }
 
-    .cx-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; margin: 16px 0; }
-    .cx-switch { position: relative; display: inline-flex; align-items: center; gap: 16px; padding: 12px 20px 12px 14px; background: rgba(0, 0, 0, 0.6); border: 1px solid var(--border-red-solid); color: #fff; font-family: var(--font-family); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, box-shadow 0.2s; }
-    .cx-switch:hover { background: rgba(255, 0, 0, 0.12); box-shadow: 0 0 30px rgba(255, 0, 0, 0.25); }
-    .cx-switch .track { position: relative; width: 54px; height: 26px; border: 1px solid var(--primary); border-radius: 30px; background: #120000; flex: none; }
-    .cx-switch .knob { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #5a1a1a; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.25s, box-shadow 0.25s; }
-    .cx.live .cx-switch .knob { transform: translateX(28px); background: var(--primary); box-shadow: 0 0 14px 2px rgba(255, 0, 0, 0.9); }
-    .cx-switch .lbl-on { display: none; } .cx.live .cx-switch .lbl-on { display: inline; } .cx.live .cx-switch .lbl-off { display: none; }
-    .cx-switch.hint::after { content: ""; position: absolute; inset: -6px; border: 1px solid var(--primary); animation: cxHint 1.6s ease-out infinite; pointer-events: none; }
-    @keyframes cxHint { 0% { opacity: 0.8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.12); } }
-    .cx-meters { display: flex; flex-wrap: wrap; border: 1px solid var(--border-red); background: rgba(0, 0, 0, 0.55); }
-    .cx-meter { padding: 10px 20px; min-width: 112px; border-right: 1px solid var(--border-red); font-family: var(--font-family); }
-    .cx-meter:last-child { border-right: 0; }
-    .cx-meter small { display: block; font-size: 10px; letter-spacing: 0.2em; color: var(--text-muted); margin-bottom: 5px; }
-    .cx-meter b { font-size: 21px; font-weight: 500; color: #fff; font-variant-numeric: tabular-nums; }
-    .cx-meter b u { text-decoration: none; font-size: 12px; color: var(--primary); margin-left: 4px; }
-    .cx-steps { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; counter-reset: st; }
-    .cx-steps li { counter-increment: st; position: relative; padding: 10px 10px 10px 12px; border: 1px solid rgba(255, 255, 255, 0.12); font-family: var(--font-family); font-size: 11px; line-height: 1.4; color: var(--text-muted); transition: border-color 0.3s, color 0.3s, background 0.3s; }
-    .cx-steps li::before { content: "0" counter(st); display: block; font-size: 10px; letter-spacing: 0.2em; color: rgba(255, 255, 255, 0.35); margin-bottom: 4px; }
-    .cx-steps li.on { border-color: var(--primary); color: #fff; background: rgba(255, 0, 0, 0.1); }
-    .cx-steps li.on::before { color: var(--primary); }
-    .cx-ticker { overflow: hidden; border-top: 1px solid var(--border-red); border-bottom: 1px solid var(--border-red); padding: 10px 0; background: rgba(0, 0, 0, 0.45); }
-    .cx-ticker div { display: flex; width: max-content; gap: 40px; animation: cxTick 34s linear infinite; font-family: var(--font-family); font-size: 12px; letter-spacing: 0.12em; color: var(--text-muted); text-transform: uppercase; white-space: nowrap; }
-    .cx-ticker em { font-style: normal; color: var(--primary); }
-    @keyframes cxTick { to { transform: translateX(-50%); } }
-    .cx-status { margin: 12px 0 0; font-family: var(--font-family); font-size: 11px; letter-spacing: 0.18em; color: var(--text-muted); text-transform: uppercase; }
+    /* BLUEPRINT REVEAL: frame lines and corner ticks draw in once the panel has opened, then each detail line sweeps and fades in. Transform and opacity only. */
+    .cx-bp { position: absolute; inset: clamp(8px, 1.2vw, 14px); z-index: 4; pointer-events: none; }
+    .cx-bp i, .cx-bp b { position: absolute; display: block; }
+    .cx-bp .l1, .cx-bp .l3 { left: 0; width: 100%; height: 1px; background: var(--primary); box-shadow: 0 0 8px rgba(255, 0, 0, 0.6); }
+    .cx-bp .l2, .cx-bp .l4 { top: 0; width: 1px; height: 100%; background: var(--primary); box-shadow: 0 0 8px rgba(255, 0, 0, 0.6); }
+    .cx-bp .l1 { top: 0; transform-origin: 0 50%; transform: scaleX(0); }
+    .cx-bp .l3 { bottom: 0; transform-origin: 100% 50%; transform: scaleX(0); }
+    .cx-bp .l2 { right: 0; transform-origin: 50% 0; transform: scaleY(0); }
+    .cx-bp .l4 { left: 0; transform-origin: 50% 100%; transform: scaleY(0); }
+    .cx-bp b { width: 16px; height: 16px; border: 0 solid var(--primary); opacity: 0; transform: scale(0); }
+    .cx-bp .c1 { left: -1px; top: -1px; border-width: 2px 0 0 2px; }
+    .cx-bp .c2 { right: -1px; top: -1px; border-width: 2px 2px 0 0; }
+    .cx-bp .c3 { left: -1px; bottom: -1px; border-width: 0 0 2px 2px; }
+    .cx-bp .c4 { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
+    .cx.bpf .cx-bp .l1 { animation: bpDrawX 0.2s linear both; animation-delay: var(--bpd, 900ms); }
+    .cx.bpf .cx-bp .l2 { animation: bpDrawY 0.2s linear both; animation-delay: calc(var(--bpd, 900ms) + 150ms); }
+    .cx.bpf .cx-bp .l3 { animation: bpDrawX 0.2s linear both; animation-delay: calc(var(--bpd, 900ms) + 300ms); }
+    .cx.bpf .cx-bp .l4 { animation: bpDrawY 0.2s linear both; animation-delay: calc(var(--bpd, 900ms) + 450ms); }
+    .cx.bpf .cx-bp b { animation: bpTick 0.2s ease-out both; animation-delay: calc(var(--bpd, 900ms) + 600ms); }
+    /* after the last detail line and the model have faded in (--bpz, set per card in open()), the frame zooms toward the viewer, its edges leave the screen and it fades out; visibility ends hidden and stays so until the next open */
+    .cx.bpf .cx-bp { animation: bpZoom 0.7s ease-in both; animation-delay: calc(var(--bpd, 900ms) + var(--bpz, 1700ms)); }
+    .cx.bp .cx-tag, .cx.bp .cx-title, .cx.bp .cx-company, .cx.bp .cx-desc, .cx.bp .cx-bullets li, .cx.bp .cx-specs div {
+      position: relative; opacity: 1; transform: none; transition: none;
+      animation: bpTxt 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: calc(var(--bpd, 900ms) + 750ms + var(--bi, 0) * 40ms);
+    }
+    .cx.bp .cx-tag::after, .cx.bp .cx-title::after, .cx.bp .cx-company::after, .cx.bp .cx-desc::after, .cx.bp .cx-bullets li::after, .cx.bp .cx-specs div::after {
+      content: ""; position: absolute; inset: 0; background: var(--primary); pointer-events: none;
+      transform: scaleX(0); transform-origin: 0 50%;
+      animation: bpSweep 0.5s cubic-bezier(0.6, 0, 0.2, 1) both;
+      animation-delay: calc(var(--bpd, 900ms) + 750ms + var(--bi, 0) * 40ms);
+    }
+    .cx.bp .bp-fade { transition: none; animation: bpFade 0.6s ease both; animation-delay: calc(var(--bpd, 900ms) + 1100ms); }
+    @keyframes bpDrawX { to { transform: scaleX(1); } }
+    @keyframes bpDrawY { to { transform: scaleY(1); } }
+    @keyframes bpTick { to { opacity: 1; transform: scale(1); } }
+    @keyframes bpTxt { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes bpSweep { 0% { transform: scaleX(0); transform-origin: 0 50%; } 50% { transform: scaleX(1); transform-origin: 0 50%; } 50.01% { transform-origin: 100% 50%; } 100% { transform: scaleX(0); transform-origin: 100% 50%; } }
+    @keyframes bpFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes bpZoom { from { transform: scale(1); opacity: 1; visibility: visible; } to { transform: scale(3); opacity: 0; visibility: hidden; } }
 
     @media (max-width: 900px) {
       .cx-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "model" "body"; grid-template-rows: auto; }
       .cx-model { position: static; margin-bottom: 26px; }
       .cx-stage { height: clamp(320px, 92vw, 430px); }
-      .cx-steps { grid-template-columns: 1fr 1fr; }
       .cx-specs { grid-template-columns: 1fr; }
       .cx-specs div { border-right: 0 !important; border-bottom: 1px solid var(--border-red) !important; }
       .cx-specs div:last-child { border-bottom: 0 !important; }
       .cx-btn .t { display: none; }
       .cx-btn { padding: 0 12px; }
       .cx-count { display: none; }
-      .cx-meter { padding: 9px 12px; min-width: 0; flex: 1; }
-      .cx-meter b { font-size: 17px; }
       .cx-eyebrow { font-size: 10px; letter-spacing: 0.14em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-      .cx-hint { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .digital-giant-text.revealed span { animation: none !important; }
       .cx-r { transition: none; opacity: 1; transform: none; }
-      .cx-ticker div, .cx-switch.hint::after, .cx.live .cx-eyebrow i, .intern-card:hover .cx-sig i { animation: none; }
+      .cx-bp { display: none; }
+      .cx.bp *, .cx.bp *::after, .cx.bpf * { animation: none !important; }
+      .cx.bp *::after { display: none; }
+      .cx.live .cx-eyebrow i, .intern-card:hover .cx-sig i { animation: none; }
       .intern-card::before, .intern-card::after, .cx-idx { transition: none; }
     }
 
@@ -4142,8 +4156,8 @@
     <!-- 2. INTRO GATE SCREEN -->
     <div id="introGate" class="intro-layer">
       <div class="intro-gate-card" id="introGateCard">
-        <div class="intro-status-tag">// INITIALIZATION COMPLETE</div>
-        <h1 class="intro-title">PROJECT//<span class="text-red">PORTFOLIO</span></h1>
+        <div class="intro-status-tag">INITIALIZATION COMPLETE</div>
+        <h1 class="intro-title">PROJECT <span class="text-red">PORTFOLIO</span></h1>
         <p class="intro-subtitle">Transmission ready. Best experienced with sound.</p>
         
         <div class="intro-actions">
@@ -4216,16 +4230,16 @@
   <div class="ticker-wrap">
     <div class="ticker-inner">
       <div class="ticker-item"><span class="live-dot"></span> PORTFOLIO: YASH NEMANE</div>
-      <div class="ticker-item">// POWER SYSTEMS • CONTROL SYSTEMS • ELECTRICAL MACHINES</div>
-      <div class="ticker-item">// TRANSFORMER REPAIR &amp; INDUSTRIAL PRACTICAL EXPOSURE</div>
-      <div class="ticker-item">// ARDUINO • ESP32 • MATLAB • SIMULINK • PYTHON</div>
-      <div class="ticker-item">// OPEN FOR COLLABORATION &amp; INTERNSHIPS</div>
+      <div class="ticker-item">POWER SYSTEMS • CONTROL SYSTEMS • ELECTRICAL MACHINES</div>
+      <div class="ticker-item">TRANSFORMER REPAIR &amp; INDUSTRIAL PRACTICAL EXPOSURE</div>
+      <div class="ticker-item">ARDUINO • ESP32 • MATLAB • SIMULINK • PYTHON</div>
+      <div class="ticker-item">OPEN FOR COLLABORATION &amp; INTERNSHIPS</div>
       <!-- Duplicate for seamless looping -->
       <div class="ticker-item"><span class="live-dot"></span> PORTFOLIO: YASH NEMANE</div>
-      <div class="ticker-item">// POWER SYSTEMS • CONTROL SYSTEMS • ELECTRICAL MACHINES</div>
-      <div class="ticker-item">// TRANSFORMER REPAIR &amp; INDUSTRIAL PRACTICAL EXPOSURE</div>
-      <div class="ticker-item">// ARDUINO • ESP32 • MATLAB • SIMULINK • PYTHON</div>
-      <div class="ticker-item">// OPEN FOR COLLABORATION &amp; INTERNSHIPS</div>
+      <div class="ticker-item">POWER SYSTEMS • CONTROL SYSTEMS • ELECTRICAL MACHINES</div>
+      <div class="ticker-item">TRANSFORMER REPAIR &amp; INDUSTRIAL PRACTICAL EXPOSURE</div>
+      <div class="ticker-item">ARDUINO • ESP32 • MATLAB • SIMULINK • PYTHON</div>
+      <div class="ticker-item">OPEN FOR COLLABORATION &amp; INTERNSHIPS</div>
     </div>
   </div>
 
@@ -4283,7 +4297,7 @@
           <i class="id-br tl"></i><i class="id-br tr"></i><i class="id-br bl"></i><i class="id-br rb"></i>
           <div class="id-stripe" aria-hidden="true"></div>
           <div class="id-inner">
-            <div class="id-head"><b>ID // 01</b><span>ABOUT</span></div>
+            <div class="id-head"><b>ID 01</b><span>ABOUT</span></div>
             <dl class="id-fields">
               <div style="--i:0"><dt>Name</dt><dd>Yash Nemane</dd></div>
               <div style="--i:1"><dt>Field</dt><dd>Electrical Engineering, third year</dd></div>
@@ -4349,7 +4363,7 @@
         <div class="awards-header">
           <div>
             <span class="section-star" style="margin-bottom: 0;">*</span>
-            <div class="font-mono text-red" style="font-size: 14px; margin-top: 8px;">// CH.02 — THE TOOLKIT</div>
+            <div class="font-mono text-red" style="font-size: 14px; margin-top: 8px;">CH.02 — THE TOOLKIT</div>
           </div>
         </div>
 
@@ -4408,7 +4422,7 @@
     <section class="internships-section" id="internships">
       <div class="site-container">
         <span class="section-star" style="margin-bottom: 0;">*</span>
-        <div class="font-mono text-red" style="font-size: 14px; margin-top: 8px; margin-bottom: 16px;">// CH.03 — HANDS ON EXPERIENCE</div>
+        <div class="font-mono text-red" style="font-size: 14px; margin-top: 8px; margin-bottom: 16px;">CH.03 — HANDS ON EXPERIENCE</div>
         <h2 class="statement-big reveal-item" style="margin-bottom: 18px;">
           TRAINING &amp; <br />
           <span class="red">INTERNSHIPS</span><span class="red">.</span>
@@ -4432,13 +4446,13 @@
                   class="intern-card-img" 
                   loading="lazy"
                 />
-                <span class="intern-badge-overlay font-mono">SPEC // INT-01</span>
+                <span class="intern-badge-overlay font-mono">SPEC INT-01</span>
               </div>
-              <div class="font-mono text-red intern-tag">// INDUSTRIAL TRAINEE</div>
+              <div class="font-mono text-red intern-tag">INDUSTRIAL TRAINEE</div>
               <h3 class="intern-title">TRANSFORMER REPAIR &amp; MAINTENANCE</h3>
-              <p class="intern-company">JAGDAMBA ELECTRICALS (SHIVAJI INDUSTRIES)</p>
+              <p class="intern-company">JAGDAMBA ELECTRICALS</p>
               <p class="intern-desc">
-                Intensive industrial training in transformer repair and maintenance, gaining direct practical exposure to real high-voltage equipment.
+                Hands-on industrial training in high-voltage transformer repair, testing and maintenance.
               </p>
             </div>
 
@@ -4450,7 +4464,7 @@
             </div>
           </div>
 
-          <!-- Internship 2: Shubham Electronics (3 Months) -->
+          <!-- Internship 2: Shubham Electronics (2 Months) -->
           <div class="intern-card reveal-item" data-intern-index="1" role="button" tabindex="0" aria-label="Electrical Circuits &amp; Diagnostics details">
             <span class="card-bracket card-bracket-tl"></span>
             <span class="card-bracket card-bracket-tr"></span>
@@ -4466,13 +4480,13 @@
                   class="intern-card-img" 
                   loading="lazy"
                 />
-                <span class="intern-badge-overlay font-mono">SPEC // INT-02</span>
+                <span class="intern-badge-overlay font-mono">SPEC INT-02</span>
               </div>
-              <div class="font-mono text-red intern-tag">// INTERNSHIP (3 MONTHS)</div>
+              <div class="font-mono text-red intern-tag">INDUSTRIAL TRAINEE</div>
               <h3 class="intern-title">ELECTRICAL CIRCUITS &amp; DIAGNOSTICS</h3>
               <p class="intern-company">SHUBHAM ELECTRONICS, KHAMGAON</p>
               <p class="intern-desc">
-                Three months assisting experienced technicians with day-to-day electrical equipment repair and circuit testing.
+                Two months of hands-on work with experienced technicians on circuit diagnosis and board-level troubleshooting.
               </p>
             </div>
 
@@ -4500,13 +4514,13 @@
                   class="intern-card-img" 
                   loading="lazy"
                 />
-                <span class="intern-badge-overlay font-mono">SPEC // INT-03</span>
+                <span class="intern-badge-overlay font-mono">SPEC INT-03</span>
               </div>
-              <div class="font-mono text-red intern-tag">// INTERNSHIP (2 MONTHS)</div>
+              <div class="font-mono text-red intern-tag">INDUSTRIAL TRAINEE</div>
               <h3 class="intern-title">INDUSTRIAL MACHINERY OPERATIONS</h3>
-              <p class="intern-company">YASH INDUSTRIES (PEARS SOAP MANUFACTURING), MIDC</p>
+              <p class="intern-company">YASH INDUSTRIES (PEARS SOAP MANUFACTURING)</p>
               <p class="intern-desc">
-                Two months of hands-on experience working on various manufacturing machines and power drives in an active factory environment.
+                Two months working on production machines and industrial coordination in a real factory.
               </p>
             </div>
 
@@ -4557,19 +4571,19 @@
       <div class="intern-morph-media" id="internMorphMedia">
         <img src="" alt="" id="internMorphImg" class="intern-morph-img" />
         <div class="intern-morph-scanline"></div>
-        <span class="intern-badge-overlay font-mono" id="internMorphOverlayBadge">SPEC // INT-01</span>
+        <span class="intern-badge-overlay font-mono" id="internMorphOverlayBadge">SPEC INT-01</span>
       </div>
 
       <!-- Content Area -->
       <div class="intern-morph-body" id="internMorphBody">
-        <div class="font-mono text-red intern-tag" id="internMorphTag">// INDUSTRIAL TRAINEE</div>
+        <div class="font-mono text-red intern-tag" id="internMorphTag">INDUSTRIAL TRAINEE</div>
         <h3 class="intern-title intern-morph-title" id="internMorphTitle">TRANSFORMER REPAIR &amp; MAINTENANCE</h3>
-        <p class="intern-company intern-morph-company" id="internMorphCompany">JAGDAMBA ELECTRICALS (SHIVAJI INDUSTRIES)</p>
+        <p class="intern-company intern-morph-company" id="internMorphCompany">JAGDAMBA ELECTRICALS</p>
         <p class="intern-desc intern-morph-desc" id="internMorphDesc"></p>
 
         <!-- Staggered Expanded Details -->
         <div class="intern-morph-extra" id="internMorphExtra">
-          <div class="font-mono text-red" style="font-size: 11px; letter-spacing: 0.08em; margin-bottom: 10px;">// TECHNICAL RESPONSIBILITIES &amp; LEARNING</div>
+          <div class="font-mono text-red" style="font-size: 11px; letter-spacing: 0.08em; margin-bottom: 10px;">TECHNICAL RESPONSIBILITIES &amp; LEARNING</div>
           <ul class="intern-bullet-list intern-morph-bullets" id="internMorphBullets"></ul>
           <div class="intern-morph-specs" id="internMorphSpecs"></div>
         </div>
@@ -4588,23 +4602,24 @@
          ========================================================== -->
     <section class="digital-section">
       <div class="site-container">
-        
+
+        <span class="section-star" style="align-self: flex-start; margin-bottom: 0;">*</span>
         <div class="font-mono text-red" style="width: 100%; text-align: left; font-size: 14px; letter-spacing: 0.1em; margin-bottom: 8px;">
-          // CH.04 — DISCIPLINE OVERRIDE
+          CH.04 — DISCIPLINE OVERRIDE
         </div>
         <div class="digital-giant-text reveal-item" aria-label="ENGINEERING">
           <span>E</span><span>N</span><span>G</span><span>I</span><span>N</span><span>E</span><span>E</span><span>R</span><span>I</span><span>N</span><span>G</span>
         </div>
 
         <div class="digital-video-container reveal-media">
-          <div class="media-hud-tag top-corner">//MADE IN FUSION 360</div>
+          <div class="media-hud-tag top-corner">MADE IN FUSION 360</div>
 
           <video autoplay loop muted playsinline>
             <source src="./iron-man-mask-loop.mp4" type="video/mp4" />
             <source src="iron-man-mask-loop.mp4" type="video/mp4" />
           </video>
 
-          <div class="media-hud-tag">IRON MAN MASK // MADE BY ME</div>
+          <div class="media-hud-tag">IRON MAN MASK MADE BY ME</div>
 
           <div class="digital-manifesto-overlay">
             <div class="font-mono text-red" style="font-size: 13px; margin-bottom: 6px;">&gt; OBJECTIVE.LOG</div>
@@ -4625,7 +4640,8 @@
         
         <div class="works-header reveal-item">
           <div>
-            <div class="font-mono text-red" style="font-size: 14px; margin-bottom: 8px;">// CH.05 — PROJECTS: ACADEMIC BUILDS &amp; PROTOTYPES</div>
+            <span class="section-star" style="margin-bottom: 0;">*</span>
+            <div class="font-mono text-red" style="font-size: 14px; margin-bottom: 8px;">CH.05 — ACADEMIC BUILDS &amp; PROTOTYPES</div>
             <h2 class="works-title" aria-label="Projects and prototypes.">PROJECTS &amp; <br /><span class="red">PROTOTYPES</span><span class="red">.</span></h2>
           </div>
         </div>
@@ -4724,14 +4740,14 @@
 
       <!-- Content Area -->
       <div class="intern-morph-body" id="projectMorphBody">
-        <div class="font-mono text-red intern-tag" id="projectMorphTag">// SOLAR UV / RELAYS / RENEWABLE</div>
+        <div class="font-mono text-red intern-tag" id="projectMorphTag">SOLAR UV / RELAYS / RENEWABLE</div>
         <h3 class="intern-title intern-morph-title" id="projectMorphTitle">THE FUTURE OF AGRICULTURE: INNOVATIONS</h3>
         <p class="intern-company intern-morph-company" id="projectMorphCompany">COMPLETED: 2025 • ACADEMIC PROTOTYPE</p>
         <p class="intern-desc intern-morph-desc" id="projectMorphDesc"></p>
 
         <!-- Staggered Expanded Details -->
         <div class="intern-morph-extra" id="projectMorphExtra">
-          <div class="font-mono text-red" style="font-size: 11px; letter-spacing: 0.08em; margin-bottom: 10px;">// TECHNICAL HIGHLIGHTS &amp; ARCHITECTURE</div>
+          <div class="font-mono text-red" style="font-size: 11px; letter-spacing: 0.08em; margin-bottom: 10px;">TECHNICAL HIGHLIGHTS &amp; ARCHITECTURE</div>
           <ul class="intern-bullet-list intern-morph-bullets" id="projectMorphBullets"></ul>
           <div class="intern-morph-specs" id="projectMorphSpecs"></div>
         </div>
@@ -4752,7 +4768,8 @@
       <div class="site-container" style="width: 100%;">
         
         <div class="lab-header reveal-item">
-          <div class="lab-tag-lead">// CH.06 — THE EXPERIENCE, CERTIFICATION AND ACHIEVEMENTS</div>
+          <span class="section-star" style="margin-bottom: 0;">*</span>
+          <div class="lab-tag-lead">CH.06 — THE EXPERIENCE, CERTIFICATION AND ACHIEVEMENTS</div>
           <h2 class="lab-huge-title cert-heading">
             CERTIFICATES<span class="text-red">.</span>
           </h2>
@@ -4882,12 +4899,13 @@
     <section class="contact-section" id="contact">
       <div class="site-container">
         
+        <span class="section-star" style="margin-bottom: 0;">*</span>
         <div class="font-mono text-red" style="font-size: 14px; letter-spacing: 0.08em; margin-bottom: 12px;">
-          // CH.07 — INITIATE CONTACT
+          CH.07 — INITIATE CONTACT
         </div>
 
         <h2 class="contact-title reveal-item" aria-label="Contact">
-          YOUR MOVE<span class="red">.</span>
+          YOUR <br />MOVE<span class="red">.</span>
         </h2>
 
         <p class="contact-subtitle reveal-item">
@@ -5002,13 +5020,13 @@
   <!-- Complete CV Dossier Drawer -->
   <div class="terminal-drawer" id="terminalDrawer">
     <div class="terminal-header">
-      <span style="font-weight:700;">// YASH SURESH NEMANE — CANDIDATE PROFILE DOSSIER</span>
+      <span style="font-weight:700;">YASH SURESH NEMANE — CANDIDATE PROFILE DOSSIER</span>
       <button onclick="toggleTerminal()" class="btn-ghost" style="color:#FFF;">[CLOSE]</button>
     </div>
     <div class="terminal-logs" id="terminalLogs">
       <div><strong>[EDUCATION]</strong> B.E. Electrical (3rd Year Pursuing) — Shri Sant Gajanan Maharaj College of Engineering, Shegaon (CGPA: 7.09)</div>
-      <div><strong>[TRAINING]</strong> Transformer Repair &amp; Maintenance Trainee (Jagdamba Electricals / Shivaji Industries)</div>
-      <div><strong>[INTERNSHIPS]</strong> Shubham Electronics (3 Mos - Electrical Circuits) • Yash Industries (2 Mos - MIDC Machine Operations)</div>
+      <div><strong>[TRAINING]</strong> Industrial Trainee, Transformer Repair &amp; Maintenance (Jagdamba Electricals, completed July 2026)</div>
+      <div><strong>[INTERNSHIPS]</strong> Shubham Electronics (2 Mos - Electrical Circuits) • Yash Industries (2 Mos - MIDC Machine Operations)</div>
       <div><strong>[CORE PROJECTS]</strong> Solar UV Agri System (Future of Agriculture) • Remote Farm Automation (ESP32/IoT)</div>
       <div><strong>[TOOLKIT]</strong> Arduino, ESP32, Python, MATLAB, Simulink, AutoCAD, Fusion 360, Web Dev, EV Basics</div>
       <div><strong>[EXPERIENCE &amp; CERTIFICATION]</strong> E-Cell Tech Head • NxtWave - Gen AI Chatbot • MS-CIT 93% • 5+ Hackathons Volunteered</div>
@@ -5805,65 +5823,67 @@
       }
     }
 
-    let isResettingToTop = false;
+    // Reset hooks: each one-shot animation registers a function here; they run once the page is back at the top.
+    const scrollResetHooks = [];
+    window.registerScrollReset = function (fn) { scrollResetHooks.push(fn); };
 
+    let topScrollRaf = 0;
+
+    // Back-to-top button: a short smooth scroll to the top, then every scroll-in animation is reset.
+    // Reset happens at the top, where everything below the hero is off screen, so nothing visibly flashes.
     function scrollToTopAndReset() {
       if (window.soundFX) window.soundFX.btnClick();
-      isResettingToTop = true;
+      if (topScrollRaf) { cancelAnimationFrame(topScrollRaf); topScrollRaf = 0; }
 
-      // 1. Immediately disconnect observers so nothing gets observed or re-triggered during scroll-up
-      if (generalObserver) generalObserver.disconnect();
-      if (maskObserver) maskObserver.disconnect();
+      const startY = window.scrollY || document.documentElement.scrollTop;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || startY <= 1) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        finishResetAtTop();
+        return;
+      }
 
-      // 2. Smoothly scroll to the very top
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: 'smooth'
-      });
+      // about 0.55 to 0.8 s; 'instant' per frame so the page's own smooth-scroll setting does not fight the tween
+      const dur = Math.min(800, Math.max(550, 550 + startY * 0.02));
+      const t0 = performance.now();
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur);
+        const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;   // ease in-out cubic
+        if (k < 1) {
+          window.scrollTo({ top: startY * (1 - e), left: 0, behavior: 'instant' });
+          topScrollRaf = requestAnimationFrame(step);
+        } else {
+          topScrollRaf = 0;
+          finishResetAtTop();
+        }
+      };
+      topScrollRaf = requestAnimationFrame(step);
+    }
 
-      // 3. Reverse transitions: immediately remove 'revealed' from EVERY reveal element on the whole page
+    function finishResetAtTop() {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+
+      // Every reveal state goes back to hidden. Hero items are visible at the top, so they hide here and replay below.
       document.querySelectorAll('.reveal-item, .reveal-media').forEach(el => {
         el.classList.remove('revealed');
       });
 
-      // 4. Reset progress bar
+      // Hero ID card: its reveal runs on the 'on' class, so drop it and let the hero intro add it again
+      const idScene = document.getElementById('idScene');
+      if (idScene) idScene.classList.remove('on');
+
       const progressBar = document.getElementById('scrollProgressBar');
       if (progressBar) progressBar.style.width = '0%';
 
-      // 5. Detect arrival at top and re-arm the animations cleanly
-      const startTime = performance.now();
-      const checkTop = setInterval(() => {
-        const y = window.scrollY || document.documentElement.scrollTop;
-        const elapsed = performance.now() - startTime;
-        if (y <= 12 || elapsed > 900) {
-          clearInterval(checkTop);
-          if (isResettingToTop) {
-            isResettingToTop = false;
-            finishResetAtTop();
-          }
-        }
-      }, 35);
-    }
+      // Section hooks: celebration burst, section titles, typed text
+      scrollResetHooks.forEach(fn => fn());
 
-    function finishResetAtTop() {
-      window.scrollTo(0, 0);
+      // Apply the removed states before anything re-enters, so the replay starts from the hidden state
+      void document.body.offsetWidth;
 
-      // Ensure below-the-fold elements stay unrevealed
-      const belowTheFoldItems = document.querySelectorAll(
-        '.reveal-item:not(#hero .reveal-item), .reveal-media:not(#hero .reveal-media)'
-      );
-      belowTheFoldItems.forEach(el => {
-        el.classList.remove('revealed');
-      });
-
-      // Re-trigger hero entrance fresh
+      // Re-arm the scroll observers, then replay the hero (the hero replay is the only thing visible at the top)
+      reobserveScrollAnimations();
       revealHeroElements();
-
-      // Re-attach observers after hero completes so scrolling down triggers every section anew
-      setTimeout(() => {
-        reobserveScrollAnimations();
-      }, 300);
     }
 
     function initScrollAnimations() {
@@ -6126,60 +6146,93 @@
     // ==========================================================
     const internshipsData = [
       {
-        badge: "SPEC // INT-01",
-        tag: "// INDUSTRIAL TRAINEE",
+        badge: "SPEC INT-01",
+        tag: "INDUSTRIAL TRAINEE",
         title: "TRANSFORMER REPAIR & MAINTENANCE",
-        company: "JAGDAMBA ELECTRICALS (SHIVAJI INDUSTRIES)",
+        company: "JAGDAMBA ELECTRICALS",
         image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
-        desc: "Intensive industrial training in high-voltage transformer repair and maintenance, gaining direct practical exposure to real power distribution equipment, core construction, and electrical fault diagnostics.",
+        desc: "Hands-on industrial training in high-voltage transformer repair, testing and maintenance.",
         bullets: [
-          "Observed core laminations, primary & secondary copper winding, and high-voltage insulation construction at full scale.",
-          "Learned fault inspection routines, megger insulation resistance testing, and post-repair dielectric oil verification procedures.",
-          "Practiced workshop safety discipline, heavy component rigging, and scheduled preventive maintenance."
+          "Carried out hands-on repair work on real high-voltage transformers, including core and copper winding work.",
+          "Tested high-voltage insulation with megger insulation resistance tests and checked dielectric oil after repairs.",
+          "Followed fault inspection routines to find and diagnose transformer faults.",
+          "Fault diagnosis tests: insulation resistance (megger) test, winding resistance test, turns ratio test, oil breakdown voltage (BDV) check.",
+          "Post-repair tests: insulation resistance re-test, turns ratio re-test, no-load (open circuit) test, oil BDV check.",
+          "Followed workshop safety rules while handling heavy transformer parts."
+        ],
+        tools: [
+          "Megger insulation resistance tester",
+          "Dielectric oil checks",
+          "Core and winding inspection",
+          "Fault inspection",
+          "Workshop safety"
+        ],
+        outcome: [
+          "Hands-on exposure to real high-voltage transformer repair, testing and maintenance",
+          "Working knowledge of insulation testing and workshop safety"
         ],
         specs: [
           { k: "ROLE", v: "Industrial Trainee" },
-          { k: "ORGANIZATION", v: "Jagdamba Electricals" },
-          { k: "DOMAIN", v: "High-Voltage Power Equipment" },
-          { k: "STATUS", v: "Vocational Certified" }
+          { k: "LOCATION", v: "MIDC Khamgaon" },
+          { k: "COMPLETED", v: "July 2026" }
         ]
       },
       {
-        badge: "SPEC // INT-02",
-        tag: "// INTERNSHIP (3 MONTHS)",
+        badge: "SPEC INT-02",
+        tag: "INDUSTRIAL TRAINEE",
         title: "ELECTRICAL CIRCUITS & DIAGNOSTICS",
         company: "SHUBHAM ELECTRONICS, KHAMGAON",
         image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-        desc: "Three months assisting experienced electronic technicians with day-to-day electrical equipment repair, board-level component diagnosis, and live circuit troubleshooting.",
+        desc: "Two months of hands-on work with experienced technicians on circuit diagnosis and board-level troubleshooting.",
         bullets: [
-          "Assisted senior technicians on troubleshooting electrical and electronics faults across diverse commercial circuits.",
-          "Gained extensive hands-on experience with analog and digital circuit boards, continuity verification, and tracing.",
-          "Practiced component-level soldering, desoldering, and precision multi-meter diagnostic testing."
+          "Assisted senior technicians in troubleshooting electrical and electronics faults across circuits.",
+          "Worked on analog and digital circuit boards, using continuity checks and tracing to find faults.",
+          "Practiced component-level soldering and desoldering, with multimeter testing."
+        ],
+        tools: [
+          "Multimeter",
+          "Continuity testing",
+          "Circuit tracing",
+          "Soldering and desoldering",
+          "Board-level troubleshooting"
+        ],
+        outcome: [
+          "Hands-on experience in circuit diagnosis, board-level troubleshooting and soldering on live electronics"
         ],
         specs: [
-          { k: "ROLE", v: "Electronics Intern" },
-          { k: "ORGANIZATION", v: "Shubham Electronics" },
-          { k: "DURATION", v: "3 Months (On-Site)" },
-          { k: "LOCATION", v: "Khamgaon, Maharashtra" }
+          { k: "ROLE", v: "Industrial Trainee" },
+          { k: "DURATION", v: "2 Months" },
+          { k: "LOCATION", v: "Khamgaon, Maharashtra" },
+          { k: "COMPLETED", v: "July 2024" }
         ]
       },
       {
-        badge: "SPEC // INT-03",
-        tag: "// INTERNSHIP (2 MONTHS)",
+        badge: "SPEC INT-03",
+        tag: "INDUSTRIAL TRAINEE",
         title: "INDUSTRIAL MACHINERY OPERATIONS",
-        company: "YASH INDUSTRIES (PEARS SOAP MANUFACTURING), MIDC",
+        company: "YASH INDUSTRIES (PEARS SOAP MANUFACTURING)",
         image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
-        desc: "Two months of hands-on experience operating and monitoring high-throughput manufacturing machines, conveyor drives, and automated packaging lines in an active factory environment.",
+        desc: "Two months working on production machines and industrial coordination in a real factory.",
         bullets: [
-          "Operated various industrial machines according to strict operational requirements and production line throughput.",
-          "Learned hands-on machine maintenance, drive motor monitoring, and preventative line servicing in an active plant.",
-          "Gained deep understanding of factory automation, mechanical coordination, safety interlocking, and electrical load handling."
+          "Operated production machines within set operating requirements and line throughput.",
+          "Monitored drive motors and helped with preventive servicing on the line.",
+          "Learned how factory automation, mechanical coordination and safety interlocks work together."
+        ],
+        tools: [
+          "Production machine operation",
+          "Drive motor monitoring",
+          "Preventive line servicing",
+          "Safety interlocks",
+          "Industrial coordination"
+        ],
+        outcome: [
+          "Experience working in a real industrial environment, with practical exposure to production machines and industrial coordination"
         ],
         specs: [
-          { k: "ROLE", v: "Machine Operations Intern" },
-          { k: "ORGANIZATION", v: "Yash Industries, MIDC" },
+          { k: "ROLE", v: "Industrial Trainee" },
           { k: "DURATION", v: "2 Months" },
-          { k: "SECTOR", v: "FMCG / Automated Production" }
+          { k: "LOCATION", v: "MIDC Khamgaon" },
+          { k: "COMPLETED", v: "June 2025" }
         ]
       }
     ];
@@ -6513,7 +6566,7 @@
     const projectsData = [
       {
         badge: "PROJECT-01",
-        tag: "// SOLAR UV / RELAYS / RENEWABLE",
+        tag: "SOLAR UV / RELAYS / RENEWABLE",
         title: "THE FUTURE OF AGRICULTURE: INNOVATIONS",
         company: "COMPLETED: 2025 • ACADEMIC PROTOTYPE",
         style: "gate",
@@ -6535,7 +6588,7 @@
       },
       {
         badge: "PROJECT-02",
-        tag: "// ARDUINO / ESP32 / SENSORS",
+        tag: "ARDUINO / ESP32 / SENSORS",
         title: "REMOTE FARM AUTOMATION & WATER MONITORING",
         company: "COMPLETED: 2026 • IOT EMBEDDED BUILD",
         style: "cinematic",
@@ -6894,7 +6947,7 @@
         simHTML(d) +
       '</main>' +
       '<aside class="pj-panel pj-right">' +
-        '<p class="pj-head"><b>//</b> Details</p>' + specs +
+        '<p class="pj-head">Details</p>' + specs +
       '</aside>' +
     '</div>';
   }
@@ -7239,7 +7292,7 @@
 
   function simHTML(d) {
     const s = (SCENES[d.scene] || sceneAgri)();
-    const tk = s.ticker.map((t) => '<span>' + esc(t) + '</span><em>//</em>').join('');
+    const tk = s.ticker.map((t) => '<span>' + esc(t) + '</span>').join('');
     return '<section class="pjs" aria-label="' + esc('Live model: ' + d.title) + '">' +
       '<div class="pjs-head"><p class="pjs-cap">' + s.cap + '</p><p class="pjs-hint">' + esc(s.hint) + '</p></div>' +
       '<div class="pjs-stage"><canvas class="pjs-cv" role="img" aria-label="' + esc('Interactive animated model: ' + d.title) + '"></canvas></div>' +
@@ -7613,7 +7666,7 @@
 
 /* ===== CARDS v2 engine ===== */
 /* =====================================================================
-   CARDS v2 : creative cards, liquid clip-path morph, live explainer models
+   CARDS v2 : creative cards, blueprint reveal, live explainer models
    ===================================================================== */
 (function () {
   'use strict';
@@ -7796,9 +7849,9 @@
   }
 
   /* ---------------------------------------------------------------
-     card decor + overlay + liquid morph
+     card decor + overlay + blueprint reveal
   --------------------------------------------------------------- */
-  let cx = null, cxPanel = null, cxEdge = null, cxScroll = null, cxOpen = false, busy = false, cur = null, ghost = null, srcCard = null, lastFocus = null;
+  let cx = null, cxPanel = null, cxScroll = null, cxOpen = false, busy = false, cur = null, srcCard = null, lastFocus = null, bpOn = false, openTimer = 0, closeTimer = 0;
 
   const ICON = {
     prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -7829,18 +7882,18 @@
   function build() {
     if (cx) return;
     cx = document.createElement('div'); cx.className = 'cx'; cx.id = 'cx'; cx.setAttribute('role', 'dialog'); cx.setAttribute('aria-modal', 'true'); cx.setAttribute('aria-hidden', 'true');
-    cx.innerHTML = '<div class="cx-veil"></div><div class="cx-edge"></div><div class="cx-panel">' +
+    cx.innerHTML = '<div class="cx-veil"></div><div class="cx-panel">' +
       '<div class="cx-bar"><span class="cx-count"></span><span class="cx-eyebrow"><i></i><span class="cx-eye"></span></span>' +
       '<div class="cx-nav"><button type="button" class="cx-btn" data-a="prev" aria-label="Previous">' + ICON.prev + '<span class="t">Prev</span></button>' +
       '<button type="button" class="cx-btn" data-a="next" aria-label="Next"><span class="t">Next</span>' + ICON.next + '</button>' +
       '<button type="button" class="cx-btn" data-a="close" aria-label="Close">' + ICON.close + '<span class="t">Close</span></button></div></div>' +
-      '<div class="cx-scroll"><div class="cx-grid"><div class="cx-head"></div><div class="cx-body"></div><div class="cx-model"></div></div></div></div>';
+      '<div class="cx-scroll"><div class="cx-grid"><div class="cx-head"></div><div class="cx-body"></div><div class="cx-model"></div></div></div>' +
+      '<div class="cx-bp" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><b class="c1"></b><b class="c2"></b><b class="c3"></b><b class="c4"></b></div></div>';
     document.body.appendChild(cx);
-    cxPanel = cx.querySelector('.cx-panel'); cxEdge = cx.querySelector('.cx-edge'); cxScroll = cx.querySelector('.cx-scroll');
+    cxPanel = cx.querySelector('.cx-panel'); cxScroll = cx.querySelector('.cx-scroll');
     cx.addEventListener('click', (e) => {
       const b = e.target.closest('[data-a]');
       if (b) { const a = b.getAttribute('data-a'); if (a === 'close') close(); else go(a === 'next' ? 1 : -1); return; }
-      if (e.target.closest('#cxSwitch')) setTarget(eng.target ? 0 : 1, false);
     });
     let sx = 0, sy = 0, sOK = false;
     cxScroll.addEventListener('touchstart', (e) => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; sOK = !e.target.closest('.cx-stage'); }, { passive: true });
@@ -7868,57 +7921,25 @@
     const d = g.data[i], factory = g.scenes[i], s = factory();
     cx.setAttribute('aria-label', d.title);
     cx.querySelector('.cx-count').textContent = pad2(i + 1) + ' / ' + pad2(g.cards.length);
-    cx.querySelector('.cx-eye').textContent = d.badge + ' // ' + g.eye;
+    cx.querySelector('.cx-eye').textContent = d.badge + ' ' + g.eye;
     cx.querySelector('.cx-head').innerHTML =
-      '<div class="cx-tag cx-r" style="--k:0">' + esc(d.tag) + '</div>' +
-      '<h2 class="cx-title cx-r" style="--k:1">' + esc(d.title) + '</h2>' +
-      '<p class="cx-company cx-r" style="--k:2">' + esc(d.company) + '</p>';
+      '<div class="cx-tag cx-r" style="--k:0;--bi:0">' + esc(d.tag) + '</div>' +
+      '<h2 class="cx-title cx-r" style="--k:1;--bi:1">' + esc(d.title) + '</h2>' +
+      '<p class="cx-company cx-r" style="--k:2;--bi:2">' + esc(d.company) + '</p>';
+    let bodyN = 4;
+    const bullets = d.bullets.map((b) => '<li style="--bi:' + (bodyN++) + '">' + esc(b) + '</li>').join('');
+    const block = (label, items, k) => '<div class="cx-block cx-r" style="--k:' + k + '"><h4>' + label + '</h4><ul class="cx-pts">' + items.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul></div>';
     cx.querySelector('.cx-body').innerHTML =
-      '<p class="cx-desc cx-r" style="--k:4">' + esc(d.desc) + '</p>' +
-      '<ul class="cx-bullets cx-r" style="--k:5">' + d.bullets.map((b) => '<li>' + esc(b) + '</li>').join('') + '</ul>' +
-      '<dl class="cx-specs cx-r" style="--k:6">' + d.specs.map((q) => '<div><dt>' + esc(q.k) + '</dt><dd>' + esc(q.v) + '</dd></div>').join('') + '</dl>';
-    const tk = s.ticker.map((t) => '<span>' + esc(t) + '</span><em>//</em>').join('');
+      '<p class="cx-desc cx-r" style="--k:4;--bi:3">' + esc(d.desc) + '</p>' +
+      '<ul class="cx-bullets cx-r" style="--k:5">' + bullets + '</ul>' +
+      block('TOOLS &amp; SKILLS', d.tools, 6) +
+      block('OUTCOME', d.outcome, 6) +
+      '<dl class="cx-specs cx-r" style="--k:7">' + d.specs.map((q, j) => '<div style="--bi:' + (bodyN + j) + '"><dt>' + esc(q.k) + '</dt><dd>' + esc(q.v) + '</dd></div>').join('') + '</dl>';
     cx.querySelector('.cx-model').innerHTML =
-      '<div class="cx-r" style="--k:2"><div class="cx-stage"><canvas id="cxCv" role="img" aria-label="Interactive animated model: ' + esc(d.title) + '"></canvas>' +
-      '<div class="cx-cap">' + s.cap + '</div><div class="cx-hint">' + esc(s.hint) + '</div></div>' +
-      '<div class="cx-row"><button type="button" class="cx-switch" id="cxSwitch" aria-pressed="false"><span class="track"><span class="knob"></span></span><span class="lbl-off">Energise</span><span class="lbl-on">Live</span></button>' +
-      '<div class="cx-meters">' + [0, 1, 2].map(() => '<div class="cx-meter"><small></small><b>0<u></u></b></div>').join('') + '</div></div>' +
-      '<ul class="cx-steps">' + s.steps.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' +
-      '<div class="cx-ticker"><div>' + tk + tk + '</div></div>' +
-      '<p class="cx-status" aria-live="polite">' + esc(s.status[0]) + '</p></div>';
+      '<div class="cx-r bp-fade" style="--k:2"><div class="cx-stage"><canvas id="cxCv" role="img" aria-label="Animated model: ' + esc(d.title) + '"></canvas></div></div>';
     cx.classList.remove('live');
   }
 
-  /* ----- clip-path morph geometry ----- */
-  const rectOf = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
-  const cutOf = (card) => ({ cut: parseFloat(getComputedStyle(card).getPropertyValue('--cut')) || 0, kind: card.classList.contains('project-card') ? 'b' : 'a' });
-  function pts12(r, cut, kind) {
-    const x = r.x, y = r.y, w = r.w, h = r.h, a = kind === 'a' ? cut : 0, b = kind === 'b' ? cut : 0;
-    return [[x, y + a], [x + a, y], [x + w / 2, y], [x + w - b, y], [x + w, y + b], [x + w, y + h / 2],
-      [x + w, y + h - a], [x + w - a, y + h], [x + w / 2, y + h], [x + b, y + h], [x, y + h - b], [x, y + h / 2]];
-  }
-  const easeQ = (q) => (q < 0.5 ? 8 * q * q * q * q : 1 - Math.pow(-2 * q + 2, 4) / 2);
-  const easeC = (q) => (q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2);
-  function frames(from, to, cut, kind, ahead, ez) {
-    const N = 20, vw = innerWidth, vh = innerHeight, out = [];
-    for (let k = 0; k <= N; k++) {
-      const p = k / N, q = ahead ? cl(p + 0.1 * Math.sin(Math.PI * p)) : p, e = ez(q);
-      const r = { x: lerp(from.x, to.x, e), y: lerp(from.y, to.y, e), w: lerp(from.w, to.w, e), h: lerp(from.h, to.h, e) };
-      const amp = Math.min(vw, vh) * 0.05 * Math.sin(Math.PI * p) * (ahead ? 0.55 : 1);
-      const ps = pts12(r, cut * (1 - e), kind).map((pt, j) => (pt[0] + amp * Math.sin(j * 1.9 + p * 8)).toFixed(1) + 'px ' + (pt[1] + amp * Math.cos(j * 2.4 + p * 7)).toFixed(1) + 'px');
-      out.push({ clipPath: 'polygon(' + ps.join(',') + ')' });
-    }
-    return out;
-  }
-
-  function makeGhost(card, r) {
-    const g = card.cloneNode(true);
-    g.removeAttribute('id'); g.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
-    ['reveal-item', 'revealed', 'settled', 'is-active-source', 'is-expanded', 'is-flipped'].forEach((k) => g.classList.remove(k));
-    g.classList.add('cx-ghost'); g.setAttribute('aria-hidden', 'true'); g.removeAttribute('tabindex'); g.removeAttribute('role');
-    g.style.cssText = 'left:' + r.x + 'px;top:' + r.y + 'px;width:' + r.w + 'px;height:' + r.h + 'px;';
-    document.body.appendChild(g); return g;
-  }
   function ensureVisible(card) {
     const r = card.getBoundingClientRect();
     if (r.top < 70 || r.bottom > innerHeight - 20) {
@@ -7932,30 +7953,27 @@
     busy = true; build();
     cur = { g, i }; srcCard = card; lastFocus = document.activeElement;
     fill(g, i);
-    const rect = rectOf(card), cc = cutOf(card), full = { x: 0, y: 0, w: innerWidth, h: innerHeight };
     cxScroll.scrollTop = 0;
-    cx.classList.remove('in', 're', 'swap', 'vis', 'out');
-    cxPanel.style.clipPath = ''; cxEdge.style.visibility = '';
+    cx.classList.remove('in', 're', 'swap', 'vis', 'out', 'bp', 'bpf');
     const rm = reduceNow();
-    if (!rm) ghost = makeGhost(card, rect);
+    bpOn = !rm;
+    if (!rm) {
+      // the frame zooms out only after the last detail line has shown: its delay (ms after the frame starts) follows the card's item count
+      const dd = g.data[i] || {}, nItems = 3 + (dd.bullets ? dd.bullets.length : 0) + (dd.specs ? dd.specs.length : 0);
+      cx.style.setProperty('--bpz', Math.max(1700, 1250 + nItems * 40) + 'ms');
+      cx.style.setProperty('--bpd', (mobileQ.matches ? 820 : 1050) + 'ms'); cx.classList.add('bp', 'bpf');
+    }
     card.classList.add('is-active-source');
     root.classList.add('cx-open'); cx.classList.add('on'); cx.setAttribute('aria-hidden', 'false'); cxOpen = true;
-    if (rm) { finishOpen(); cx.classList.add('vis', 'in'); return; }
+    if (rm) { cx.classList.add('vis', 'in'); finishOpen(); return; }
     const D = mobileQ.matches ? 820 : 1050;
-    const f1 = frames(rect, full, cc.cut, cc.kind, false, easeQ), f2 = frames(rect, full, cc.cut, cc.kind, true, easeQ);
-    cxPanel.style.clipPath = f1[0].clipPath; cxEdge.style.clipPath = f2[0].clipPath;
-    cx.classList.add('vis');
-    cxEdge.animate(f2, { duration: D, easing: 'linear', fill: 'forwards' });
-    const a = cxPanel.animate(f1, { duration: D, easing: 'linear', fill: 'forwards' });
-    const gh = ghost;
-    if (gh) gh.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D * 0.38, easing: 'ease-out', fill: 'forwards' }).onfinish = () => { gh.remove(); if (ghost === gh) ghost = null; };
+    clearTimeout(openTimer); clearTimeout(closeTimer);
+    requestAnimationFrame(() => { if (cxOpen) cx.classList.add('vis'); });
     setTimeout(() => { if (cxOpen) cx.classList.add('in'); }, D * 0.3);
-    a.onfinish = finishOpen;
+    openTimer = setTimeout(finishOpen, D);
   }
   function finishOpen() {
-    cxPanel.getAnimations().concat(cxEdge.getAnimations()).forEach((an) => an.cancel());
-    cxPanel.style.clipPath = 'none'; cxEdge.style.clipPath = 'none'; cxEdge.style.visibility = 'hidden';
-    if (ghost) { ghost.remove(); ghost = null; }
+    clearTimeout(openTimer);
     busy = false; cx.classList.add('in', 're');
     engStart(cur.g.scenes[cur.i], cx.querySelector('.cx-stage')); begin();
     const cb = cx.querySelector('[data-a="close"]'); if (cb) cb.focus({ preventScroll: true });
@@ -7967,28 +7985,20 @@
     const g = cur.g, card = g.cards[cur.i];
     if (srcCard && srcCard !== card) srcCard.classList.remove('is-active-source');
     ensureVisible(card);
-    const rect = rectOf(card), cc = cutOf(card), full = { x: 0, y: 0, w: innerWidth, h: innerHeight };
     srcCard = card; card.classList.add('is-active-source');
     const rm = reduceNow();
-    cx.classList.remove('in', 're', 'live'); cx.classList.add('out');
+    clearTimeout(openTimer);
+    cx.classList.remove('in', 're', 'live', 'bp', 'bpf'); cx.classList.add('out');
     if (rm) { finishClose(); return; }
     cx.classList.remove('vis');
-    ghost = makeGhost(card, rect); ghost.style.opacity = '0';
     const D = mobileQ.matches ? 700 : 820;
-    const f1 = frames(rect, full, cc.cut, cc.kind, false, easeC).reverse(), f2 = frames(rect, full, cc.cut, cc.kind, true, easeC).reverse();
-    cxEdge.style.visibility = ''; cxEdge.style.clipPath = f2[0].clipPath; cxPanel.style.clipPath = f1[0].clipPath;
-    cxEdge.animate(f2, { duration: D, easing: 'linear', fill: 'forwards' });
-    const a = cxPanel.animate(f1, { duration: D, easing: 'linear', fill: 'forwards' });
-    const gh = ghost; gh.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D * 0.4, delay: D * 0.6, easing: 'ease-in', fill: 'both' });
-    a.onfinish = finishClose;
+    closeTimer = setTimeout(finishClose, D * 0.5);
   }
   function finishClose() {
-    cxPanel.getAnimations().concat(cxEdge.getAnimations()).forEach((an) => an.cancel());
-    cx.classList.remove('on', 'vis', 'out', 'in', 're', 'live'); cx.setAttribute('aria-hidden', 'true');
-    cxPanel.style.clipPath = ''; cxEdge.style.clipPath = '';
+    clearTimeout(closeTimer); clearTimeout(openTimer);
+    cx.classList.remove('on', 'vis', 'out', 'in', 're', 'live', 'bp', 'bpf'); cx.setAttribute('aria-hidden', 'true');
     root.classList.remove('cx-open'); cxOpen = false;
     const card = cur.g.cards[cur.i]; card.classList.remove('is-active-source'); srcCard = null;
-    if (ghost) { ghost.remove(); ghost = null; }
     busy = false;
     try { card.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
   }
@@ -7998,11 +8008,13 @@
     const n = cur.g.cards.length, ni = (cur.i + d + n) % n;
     busy = true; engStop();
     if (srcCard) { srcCard.classList.remove('is-active-source'); srcCard = null; }
+    cx.classList.remove('bp');
     cx.classList.add('swap');
     setTimeout(() => {
       if (!cxOpen) return;
-      cur.i = ni; fill(cur.g, ni); cxScroll.scrollTop = 0; cxEdge.style.visibility = 'hidden';
+      cur.i = ni; fill(cur.g, ni); cxScroll.scrollTop = 0;
       cx.classList.add('re'); cx.classList.remove('swap');
+      if (bpOn) cx.classList.add('bp');
       busy = false; engStart(cur.g.scenes[ni], cx.querySelector('.cx-stage')); begin();
     }, 200);
   }
@@ -8878,6 +8890,15 @@
       });
     }, { threshold: 0.35 });
     titleEls.forEach((el) => titleIO.observe(el));
+    // back to top: the titles and their rules draw in again when they come back into view
+    window.registerScrollReset(() => {
+      titleEls.forEach((el) => {
+        el.classList.remove('t-in', 't-done');
+        if (el._rule) el._rule.classList.remove('t-in');
+        titleIO.unobserve(el);
+        titleIO.observe(el);
+      });
+    });
 
     // gooey reveal
     const goo = $('#gooBlur');
@@ -8912,12 +8933,12 @@
     // ---------- chapters / HUD ----------
     const chapters = [
       { id: 'hero', name: 'ABOUT' },
-      { id: 'skills', name: 'TOOLKIT' },
-      { id: 'internships', name: 'WORKSHOP' },
+      { id: 'skills', name: 'SKILLS' },
+      { id: 'internships', name: 'TRAINING' },
       { sel: '.digital-section', name: 'OVERRIDE' },
-      { id: 'works', name: 'BUILDS' },
-      { sel: '.lab-section', name: 'ACHIEVEMENTS' },
-      { id: 'contact', name: 'YOUR MOVE' }
+      { id: 'works', name: 'PROJECTS' },
+      { sel: '.lab-section', name: 'CERTIFICATION' },
+      { id: 'contact', name: 'CONTACT' }
     ].map((c, i) => {
       const el = c.id ? document.getElementById(c.id) : $(c.sel);
       if (el && i > 0) el.setAttribute('data-chapter', String(i + 1).padStart(2, '0'));
@@ -9008,7 +9029,7 @@
       'NEXT UP — THE TOOLKIT: WHAT I REACH FOR FIRST',
       'FUNDAMENTALS DONE. NOW, THE WORKSHOP FLOOR.',
       'WHEN THE TRAINING ENDS, THE BUILDING STARTS.',
-      'FROM FUSION 360 TO THE FIELD — THE PROJECTS',
+      'HERE, THE DESIGNS MEET THE REAL WORLD',
       'EVERY MILESTONE, ON RECORD.',
       'THE STORY IS TOLD. YOUR MOVE.'
     ];
@@ -9037,10 +9058,16 @@
     $$('.intern-card:not(.project-card)').forEach((card, i) => {
       const scan = document.createElement('i'); scan.className = 'card-scan'; scan.setAttribute('aria-hidden', 'true');
       card.appendChild(scan);
-      new MutationObserver((m, o) => {
+      let settleT = 0;
+      new MutationObserver(() => {
         if (card.classList.contains('revealed')) {
-          o.disconnect();
-          setTimeout(() => card.classList.add('settled'), 1900);
+          if (!settleT && !card.classList.contains('settled')) {
+            settleT = setTimeout(() => { settleT = 0; card.classList.add('settled'); }, 1900);
+          }
+        } else {
+          clearTimeout(settleT); settleT = 0;
+          // only touch the class when it is there: a no-op remove still fires this observer again
+          if (card.classList.contains('settled')) card.classList.remove('settled');
         }
       }).observe(card, { attributes: true, attributeFilter: ['class'] });
     });
@@ -9050,10 +9077,12 @@
     const objP = $('.digital-manifesto-overlay p');
     if (objP && !reduce) {
       const full = objP.textContent.trim();
-      objP.style.minHeight = objP.offsetHeight + 'px';
+      const minH = objP.offsetHeight + 'px';
+      objP.style.minHeight = minH;
       objP.dataset.full = full;
       objP.textContent = '';
-      let typed = false;
+      const typeBox = $('.digital-manifesto-overlay');
+      let typed = false, typeRaf = 0;
       const typeIO = new IntersectionObserver((en) => {
         en.forEach((e) => {
           if (!e.isIntersecting || typed) return;
@@ -9062,11 +9091,19 @@
           (function step(now) {
             const k = clamp((now - t0) / dur);
             objP.textContent = full.slice(0, Math.round(full.length * k));
-            if (k < 1) requestAnimationFrame(step); else objP.style.minHeight = '';
+            if (k < 1) typeRaf = requestAnimationFrame(step); else { typeRaf = 0; objP.style.minHeight = ''; }
           })(t0);
         });
       }, { threshold: 0.7 });
-      typeIO.observe($('.digital-manifesto-overlay'));
+      typeIO.observe(typeBox);
+      // back to top: type it out again when it comes back into view
+      window.registerScrollReset(() => {
+        if (typeRaf) { cancelAnimationFrame(typeRaf); typeRaf = 0; }
+        typed = false;
+        objP.style.minHeight = minH;
+        objP.textContent = '';
+        typeIO.observe(typeBox);
+      });
     }
 
 
@@ -9499,6 +9536,17 @@
 
       window.addEventListener('resize', function () {
         if (fired) size();
+      });
+
+      // back to top: clear the burst and let the next view fire the volley again
+      window.registerScrollReset(function () {
+        fired = false;
+        timers.forEach(function (t) { clearTimeout(t); });
+        timers = [];
+        particles.length = 0;
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        if (ctx) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.restore(); }
+        section.classList.remove('is-in');
       });
     })();
   </script>

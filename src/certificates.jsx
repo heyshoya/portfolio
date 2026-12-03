@@ -6,7 +6,7 @@ import "./certificates-desk.css";
 const CARDS = [
   {
     short: "Pursuit '25 Winner",
-    title: "Pursuit '25 // Winner",
+    title: "Pursuit '25 Winner",
     description: "Takeshi Castle — ISTE National Level Symposium (SSGMCE)",
     date: "March 2025",
     tag: "WINNER",
@@ -31,14 +31,14 @@ const CARDS = [
   {
     short: "Jagdamba Electricals",
     title: "Jagdamba Electricals",
-    description: "7-Day Industrial Training & Transformer Repair — Jagdamba Electricals & Engg.",
+    description: "Industrial Training & Transformer Repair — Jagdamba Electricals & Engg.",
     date: "July 2026",
-    tag: "INTERNSHIP",
+    tag: "INDUSTRIAL TRAINEE",
     image: "./certificates/cert-jagdamba-training.jpg",
   },
   {
     short: "NxtWave Gen AI",
-    title: "NxtWave // Gen AI Model",
+    title: "NxtWave Gen AI Model",
     description: "AI for Students: Build Your Own Generative AI Model Workshop",
     date: "Feb 2025",
     tag: "GEN AI MODEL",
@@ -46,7 +46,7 @@ const CARDS = [
   },
   {
     short: "MS-CIT 93%",
-    title: "MS-CIT // 93% Distinction",
+    title: "MS-CIT 93% Distinction",
     description: "Maharashtra State Certificate in Information Technology (Score: 93/100)",
     date: "June 2022",
     tag: "MS-CIT 93%",
@@ -411,7 +411,7 @@ function initDesk(root) {
     sNum.textContent = `NO. ${pad2(i + 1)} / ${pad2(N)}`;
     sTitle.textContent = c.title;
     sDesc.textContent = c.description;
-    sMeta.textContent = `${c.date}  //  ${c.tag}`;
+    sMeta.textContent = `${c.date} ${c.tag}`;
     sheet.classList.add("is-open");
     openIdx = i;
     openedAt = performance.now();
