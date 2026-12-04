@@ -1965,204 +1965,6 @@
       display: inline-block;
     }
 
-    /* 2. Intro Gate Screen */
-    .intro-gate-card {
-      position: relative;
-      z-index: 25;
-      background: rgba(8, 8, 8, 0.96);
-      border: 1px solid var(--border-red);
-      padding: 44px 36px;
-      max-width: 580px;
-      width: 90%;
-      text-align: center;
-      box-shadow: 0 0 60px rgba(255, 0, 0, 0.12), inset 0 0 30px rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(12px);
-      animation: cardFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes cardFadeIn {
-      from { opacity: 0; transform: scale(0.96) translateY(12px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .intro-status-tag {
-      display: inline-block;
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--primary);
-      margin-bottom: 14px;
-      border: 1px solid var(--border-red);
-      padding: 4px 10px;
-      background: rgba(255, 0, 0, 0.05);
-    }
-
-    .intro-title {
-      font-family: var(--second-family);
-      font-size: clamp(28px, 5vw, 42px);
-      font-weight: 700;
-      text-transform: uppercase;
-      color: #FFFFFF;
-      line-height: 1.05;
-      letter-spacing: 0.5px;
-      margin-bottom: 12px;
-    }
-
-    .intro-subtitle {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 28px;
-      max-width: 440px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .intro-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      align-items: center;
-      justify-content: center;
-    }
-
-    @media (min-width: 520px) {
-      .intro-actions {
-        flex-direction: row;
-        gap: 14px;
-      }
-    }
-
-    .intro-btn {
-      font-family: var(--font-family);
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      padding: 14px 22px;
-      cursor: pointer;
-      border-radius: var(--radius-btn);
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      user-select: none;
-    }
-
-    .intro-btn.primary {
-      background: var(--primary);
-      color: #000000;
-      border: 1px solid var(--primary);
-      box-shadow: 0 0 16px rgba(255, 0, 0, 0.4);
-    }
-
-    .intro-btn.primary:hover {
-      background: #FFFFFF;
-      border-color: #FFFFFF;
-      box-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
-      transform: translateY(-2px);
-    }
-
-    .intro-btn.ghost {
-      background: transparent;
-      color: rgba(255, 255, 255, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .intro-btn.ghost:hover {
-      border-color: var(--primary);
-      color: #FFFFFF;
-      background: rgba(255, 0, 0, 0.08);
-    }
-
-    /* Skip Confirmation Reply */
-    .sarcastic-reply {
-      margin-top: 18px;
-      min-height: 24px;
-      font-size: 13px;
-      line-height: 1.45;
-      color: rgba(255, 255, 255, 0.85);
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      transition: all 0.25s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      background: transparent;
-      border: none;
-      opacity: 0;
-      transform: translateY(4px);
-      pointer-events: none;
-      text-align: center;
-    }
-
-    .sarcastic-reply.visible {
-      opacity: 1;
-      transform: translateY(0);
-      background: transparent;
-      border: none;
-    }
-
-    .intro-btn.confirm-skip {
-      background: rgba(255, 0, 0, 0.2) !important;
-      border: 1px solid var(--primary) !important;
-      color: #FFFFFF !important;
-    }
-    .intro-btn.confirm-skip:hover {
-      background: var(--primary) !important;
-      color: #000000 !important;
-    }
-
-    /* Small Skip Button during Video Preview */
-    .video-skip-btn {
-      position: absolute;
-      top: 24px;
-      right: 24px;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.72);
-      border: 1px solid var(--primary);
-      color: #FFFFFF;
-      font-family: var(--font-family);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      padding: 7px 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border-radius: var(--radius-btn);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      transition: all var(--tr-fast);
-      text-transform: uppercase;
-      pointer-events: auto;
-    }
-    .video-skip-btn:hover {
-      background: var(--primary);
-      color: #000000;
-      transform: translateY(-1px);
-    }
-    .video-skip-btn .skip-icon {
-      font-size: 13px;
-      color: var(--primary);
-      font-weight: 700;
-      transition: color var(--tr-fast);
-    }
-    .video-skip-btn:hover .skip-icon {
-      color: #000000;
-    }
-    @media (max-width: 768px) {
-      .video-skip-btn {
-        top: 16px;
-        right: 16px;
-        padding: 6px 11px;
-        font-size: 11px;
-      }
-    }
-
     /* Go To Top Buttons */
     .go-to-top-btn {
       padding: 6px 14px !important;
@@ -2206,47 +2008,6 @@
       background: var(--primary);
       color: #000000;
       transform: translateY(-2px);
-    }
-
-    /* 3. Cinematic Video Layer */
-    .intro-video-layer {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: 100%;
-      height: 100%;
-      height: 100dvh;
-      overflow: hidden;
-      background: #000000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      touch-action: none;
-      overscroll-behavior: none;
-    }
-
-    .intro-video-layer.active {
-      display: flex !important;
-      align-items: center;
-      justify-content: center;
-      opacity: 1;
-    }
-
-    .intro-video-element {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      max-width: 100vw;
-      max-height: 100dvh;
-      object-fit: contain; /* Prevents zooming/cropping; entire video fits perfectly */
-      object-position: center center !important; /* Perfect vertical & horizontal centering */
-      margin: auto;
-      pointer-events: none;
-      user-select: none;
-      display: block;
-      background: #000000;
     }
 
     /* ==========================================================
@@ -3293,20 +3054,20 @@
       --gw: 400px; --pj-red: #ff0000;
       position: fixed; inset: 0; z-index: 100000; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
       background: #000; color: #fff; font-family: var(--font-family);
-      opacity: 0; transition: opacity 0.45s ease;
+      clip-path: inset(100% 0 0 0); transition: clip-path 0.55s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
     }
     .pj[hidden] { display: none !important; }
-    .pj.is-open { opacity: 1; }
+    .pj.is-open { clip-path: inset(0 0 0 0); transition: clip-path 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
     .pj-top {
       position: sticky; top: 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      height: 72px; padding: 0 clamp(16px, 3vw, 48px); background: rgba(0, 0, 0, 0.72); border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      min-height: 72px; padding: 0 clamp(16px, 3vw, 48px); background: rgba(0, 0, 0, 0.72); border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
     .pj-crumb {
       display: flex; align-items: center; gap: 12px; min-width: 0; margin: 0;
       font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.75);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1 1 auto;
+      line-height: 1.6; flex: 1 1 auto;
     }
-    .pj-crumb span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pj-crumb span { min-width: 0; }
     .pj-crumb i { flex: none; width: 8px; height: 8px; background: var(--pj-red); box-shadow: 0 0 10px var(--pj-red); }
     .pj-top-r { display: flex; align-items: center; gap: 10px; margin-left: auto; flex: none; }
     .pj-btn {
@@ -3338,6 +3099,40 @@
     .pj-bullets li { position: relative; padding-left: 26px; font-size: 14px; line-height: 1.55; color: rgba(255, 255, 255, 0.78); }
     .pj-bullets li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 12px; height: 2px; background: var(--pj-red); box-shadow: 0 0 8px var(--pj-red); }
     .pj-desc { margin: 30px 0 0; max-width: 60ch; font-size: 15px; line-height: 1.65; color: rgba(255, 255, 255, 0.8); }
+
+    /* open and close: a red block grows from the button until the screen is red, a black sheet rises, then the
+       details come in one by one. Opening uses the .is-open rules (their delays); closing uses the closed rules,
+       so the items leave in reverse order (--i, --n). Only transform, opacity and clip-path move. */
+    .pj-burst { position: fixed; z-index: 99999; pointer-events: none; background: #ff0000; transform-origin: 50% 50%; will-change: transform; }
+    .pj .pj-top { opacity: 0; transition: opacity 0.3s ease; }
+    .pj.is-open .pj-top { opacity: 1; transition: opacity 0.5s ease 0.5s; }
+    .pj .pj-wm { opacity: 0; transition: opacity 0.3s ease; }
+    .pj.is-open .pj-wm { opacity: 1; transition: opacity 1s ease 0.7s; }
+    .pj .pj-img { clip-path: inset(0 100% 0 0); transition: clip-path 0.4s ease; }
+    .pj.is-open .pj-img { clip-path: inset(0 0 0 0); transition: clip-path 1s cubic-bezier(0.77, 0, 0.18, 1) 0.7s; }
+    .pj .pj-img img { transform: scale(1.18); transition: transform 0.6s ease; }
+    .pj.is-open .pj-img img { transform: none; transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.7s; }
+    .pj .pj-eyebrow, .pj .pj-kicker { opacity: 0; transform: translateX(-28px); transition: opacity 0.3s ease, transform 0.3s ease; }
+    .pj.is-open .pj-eyebrow, .pj.is-open .pj-kicker { opacity: 1; transform: none; transition: opacity 0.7s ease 0.8s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.8s; }
+    .pj .pj-title { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(36px); transition: opacity 0.3s ease, clip-path 0.4s ease, transform 0.4s ease; }
+    .pj.is-open .pj-title { opacity: 1; clip-path: inset(-10% -6% -10% -6%); transform: none; transition: opacity 0.4s ease 0.9s, clip-path 1s cubic-bezier(0.22, 1, 0.36, 1) 0.9s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.9s; }
+    .pj .pj-tag, .pj .pj-meta { opacity: 0; transform: translateX(-24px); transition: opacity 0.3s ease, transform 0.3s ease; }
+    .pj.is-open .pj-tag { opacity: 1; transform: none; transition: opacity 0.7s ease 1s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1s; }
+    .pj.is-open .pj-meta { opacity: 1; transform: none; transition: opacity 0.7s ease 1.1s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.1s; }
+    .pj .pj-desc { opacity: 0; transform: translateY(18px); transition: opacity 0.3s ease, transform 0.3s ease; }
+    .pj.is-open .pj-desc { opacity: 1; transform: none; transition: opacity 0.9s ease 1.1s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.1s; }
+    .pj .pj-bullets li { opacity: 0; transform: translateX(-20px); transition: opacity 0.3s ease, transform 0.3s ease; transition-delay: calc((var(--n, 1) - 1 - var(--i, 0)) * 30ms); }
+    .pj.is-open .pj-bullets li { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(1.2s + var(--i, 0) * 0.09s); }
+    .pj .pj-head { opacity: 0; transition: opacity 0.3s ease; }
+    .pj.is-open .pj-head { opacity: 1; transition: opacity 0.6s ease 1s; }
+    .pj .pj-row { opacity: 0; transform: translateX(36px); transition: opacity 0.3s ease, transform 0.3s ease; transition-delay: calc((var(--n, 1) - 1 - var(--i, 0)) * 35ms); }
+    .pj.is-open .pj-row { opacity: 1; transform: none; transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(1.05s + var(--i, 0) * 0.1s); }
+    .pj .pj-actions .pj-btn { opacity: 0; transform: scale(0.9); transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s, border-color 0.2s, color 0.2s; }
+    .pj.is-open .pj-actions .pj-btn { opacity: 1; transform: none; transition: opacity 0.6s ease 1.4s, transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) 1.4s, background 0.2s, border-color 0.2s, color 0.2s; }
+    .pj .pj-facts > div { opacity: 0; transform: scale(0.94); transition: opacity 0.3s ease, transform 0.3s ease; transition-delay: calc((var(--n, 1) - 1 - var(--i, 0)) * 35ms); }
+    .pj.is-open .pj-facts > div { opacity: 1; transform: none; transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(1.25s + var(--i, 0) * 0.1s); }
+    .pj .pjs { opacity: 0; transform: translateY(28px); transition: opacity 0.3s ease, transform 0.3s ease; }
+    .pj.is-open .pjs { opacity: 1; transform: none; transition: opacity 0.9s ease 1.35s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.35s; }
 
     /* gate: two panels slide apart from the middle of the screen */
     .pj.pj-gate > .pj-body { display: grid; grid-template-columns: var(--gw) minmax(0, 1fr) var(--gw); min-height: calc(100vh - 72px); }
@@ -3382,9 +3177,7 @@
     .pj-cinematic .pj-title {
       margin: 18px 0 0; font-family: var(--display); font-weight: 400; font-size: clamp(56px, 9vw, 150px); line-height: 0.92; text-transform: uppercase;
       text-shadow: 0 0 22px rgba(255, 0, 0, 0.8), 0 0 70px rgba(255, 0, 0, 0.55);
-      opacity: 0; transform: translateY(40px); transition: opacity 1s ease 0.2s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
     }
-    .pj.pj-cinematic.is-open .pj-title { opacity: 1; transform: none; }
     .pj-cinematic .pj-desc { margin-left: auto; margin-right: auto; }
     .pj-cinematic .pj-bullets { margin-left: auto; margin-right: auto; text-align: left; }
     .pj-facts {
@@ -3462,7 +3255,10 @@
     }
     /* phone: stacked, the page scrolls */
     @media (max-width: 760px) {
-      .pj-top { height: 60px; }
+      .pj-top { min-height: 60px; flex-wrap: wrap; row-gap: 10px; padding-top: 12px; padding-bottom: 12px; }
+      .pj-top > span { display: none; }
+      .pj-crumb { font-size: 11px; flex: 1 1 100%; }
+      .pj-top-r { width: 100%; margin-left: 0; justify-content: flex-end; flex-wrap: wrap; }
       .pj-crumb { font-size: 11px; }
       .pj-btn { height: 36px; padding: 0 14px; font-size: 12px; }
       .pj.pj-gate > .pj-body { display: flex; flex-direction: column; min-height: 0; }
@@ -3711,6 +3507,35 @@
   .digital-giant-text { font-size: 15.4vw; gap: 0.006em; scale: 1 1.3; margin-top: 34px; margin-bottom: 38px; }
   .digital-giant-text span { -webkit-text-stroke: 1.6px #ff3a3a; }
   .digital-giant-text:hover span { -webkit-text-stroke: 1.8px #ffffff; }
+}
+
+/* ===== ENGINEERING uses the POWER look: same font (Anton), same red lit colour, same switch-on flicker (pfFlicker) and hum (pfHum) as the POWER footer word. Unlit = POWER's dark outline. ===== */
+.digital-giant-text {
+  font-family: var(--display, "Anton"), Impact, "Arial Narrow", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: min(16.6vw, 240px);
+  line-height: .9;
+  letter-spacing: .01em;
+  gap: 0;
+  scale: none;
+}
+.digital-giant-text span,
+.digital-giant-text:hover span {
+  color: #3b0707;
+  -webkit-text-stroke: 1px rgba(255,0,0,.55);
+  text-shadow: none;
+  filter: none;
+}
+.digital-giant-text.revealed span {
+  color: #ff2a2a;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 0 18px rgba(255,0,0,.65), 0 0 60px rgba(255,0,0,.35);
+  filter: none;
+  animation: pfFlicker 1.1s steps(1) 1, pfHum 3.4s ease-in-out 1.2s infinite;
+}
+@media (max-width: 768px) {
+  .digital-giant-text { font-size: min(16vw, 240px); margin-top: 34px; margin-bottom: 38px; scale: none; }
 }
 
 /* ===== FIX5: chapter numerals = gentle parallax inside their own section (no follow), parked in empty corners ===== */
@@ -4153,46 +3978,6 @@
       </div>
     </div>
 
-    <!-- 2. INTRO GATE SCREEN -->
-    <div id="introGate" class="intro-layer">
-      <div class="intro-gate-card" id="introGateCard">
-        <div class="intro-status-tag">INITIALIZATION COMPLETE</div>
-        <h1 class="intro-title">PROJECT <span class="text-red">PORTFOLIO</span></h1>
-        <p class="intro-subtitle">Transmission ready. Best experienced with sound.</p>
-        
-        <div class="intro-actions">
-          <button id="introStartBtn" class="intro-btn primary" type="button">
-            <span>CONTINUE TO INTRO [WITH SOUND]</span>
-            <span class="btn-arrow">→</span>
-          </button>
-          <button id="introSkipBtn" class="intro-btn ghost" type="button">
-            <span>SKIP INTRO</span>
-          </button>
-        </div>
-
-        <div id="sarcasticReply" class="sarcastic-reply" aria-live="assertive"></div>
-      </div>
-    </div>
-
-    <!-- 3. INTRO MP4 CINEMATIC PLAYER (No timeline, no controls) -->
-    <div id="introVideoWrap" class="intro-layer intro-video-layer">
-      <video id="introVideoPlayer" 
-             class="intro-video-element" 
-             playsinline 
-             webkit-playsinline 
-             x5-playsinline
-             preload="auto" 
-             disablepictureinpicture 
-             controlslist="nodownload nofullscreen noremoteplayback" 
-             oncontextmenu="return false;">
-        <source id="introVideoSrc" src="./intromp4.mp4" type="video/mp4" />
-      </video>
-      <!-- Small Skip Button during Video Preview -->
-      <button id="videoSkipBtn" class="video-skip-btn" type="button" aria-label="Skip ongoing intro video">
-        <span>SKIP INTRO</span>
-        <span class="skip-icon">✕</span>
-      </button>
-    </div>
   </div>
 
   <!-- Hardware-Accelerated Transition Canvas: 60FPS Red 'X' Grid -->
@@ -4263,14 +4048,14 @@
       </div>
 
       <div class="nav-actions">
-        <!-- Audio Control: automatically active on entry with boxed border styling -->
-        <button id="soundToggle" class="btn-boxed sound-toggle-btn" title="Click to toggle sound">
-          sound: <span id="soundLabel">[on]</span>
+        <!-- Audio Control: starts off; the visitor turns the music on with this button -->
+        <button id="soundToggle" class="btn-boxed sound-toggle-btn" title="Click to toggle music" aria-label="Music">
+          music: <span id="soundLabel">[off]</span>
           <div class="sound-bars" id="soundBars">
-            <span class="sound-bar playing"></span>
-            <span class="sound-bar playing"></span>
-            <span class="sound-bar playing"></span>
-            <span class="sound-bar playing"></span>
+            <span class="sound-bar"></span>
+            <span class="sound-bar"></span>
+            <span class="sound-bar"></span>
+            <span class="sound-bar"></span>
           </div>
         </button>
         <!-- Mobile only: three dashes that show the section links strip -->
@@ -5045,14 +4830,6 @@
     const introPortal = document.getElementById('introPortal');
     const loadingScreen = document.getElementById('loadingScreen');
     const loaderNumber = document.getElementById('loaderNumber');
-    const introGate = document.getElementById('introGate');
-    const introGateCard = document.getElementById('introGateCard');
-    const introStartBtn = document.getElementById('introStartBtn');
-    const introSkipBtn = document.getElementById('introSkipBtn');
-    const sarcasticReply = document.getElementById('sarcasticReply');
-    const introVideoWrap = document.getElementById('introVideoWrap');
-    const introVideoPlayer = document.getElementById('introVideoPlayer');
-    const introVideoSrc = document.getElementById('introVideoSrc');
 
     // Strict page scroll lock during loading & intro
     function blockScrollEvents(e) {
@@ -5079,368 +4856,323 @@
     const isDesktop = window.matchMedia('(min-width: 769px) and (orientation: landscape)').matches || 
                       (window.innerWidth > 768 && window.innerWidth > window.innerHeight);
 
-    // Dynamic video selection: Mobile (portrait 9:16) vs Desktop (landscape 16:9)
-    const targetVideoSrc = isDesktop ? './intromp4-desktop.mp4' : './intromp4.mp4';
-
-    // Video buffering & Counter synchronization
-    // The counter CANNOT reach 100 before the video is completely loaded into memory!
+    // Loader progress: the counter climbs while the page loads and reaches 100 once the whole page has loaded.
     let displayPercent = 1;
     let targetPercent = 5;
-    let videoFullyReady = false;
-    let introBlobUrl = null;
+    let pageFullyReady = false;
 
-    async function loadIntroMedia() {
-      try {
-        const response = await fetch(targetVideoSrc);
-        if (!response.ok || !response.body) throw new Error('Fetch stream fallback');
-
-        const contentLength = response.headers.get('content-length');
-        const totalBytes = contentLength ? parseInt(contentLength, 10) : 0;
-        let loadedBytes = 0;
-
-        const reader = response.body.getReader();
-        const chunks = [];
-
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          chunks.push(value);
-          loadedBytes += value.length;
-
-          if (totalBytes > 0) {
-            const pct = Math.floor((loadedBytes / totalBytes) * 100);
-            targetPercent = Math.min(99, Math.max(targetPercent, pct));
-          } else {
-            targetPercent = Math.min(92, targetPercent + 2);
-          }
-        }
-
-        // Entire video file is now 100% in local memory as a Blob!
-        const blob = new Blob(chunks, { type: 'video/mp4' });
-        introBlobUrl = URL.createObjectURL(blob);
-        introVideoPlayer.src = introBlobUrl;
-        introVideoPlayer.load();
-
-        introVideoPlayer.addEventListener('canplaythrough', () => {
-          videoFullyReady = true;
-          targetPercent = 100;
-        }, { once: true });
-
-        if (introVideoPlayer.readyState >= 3) {
-          videoFullyReady = true;
-          targetPercent = 100;
-        }
-      } catch (e) {
-        console.warn('Memory blob preload fallback to native buffer:', e);
-        fallbackVideoBuffering();
-      }
+    function markPageReady() {
+      if (pageFullyReady) return;
+      pageFullyReady = true;
+      targetPercent = 100;
     }
+    if (document.readyState === 'complete') markPageReady();
+    else window.addEventListener('load', markPageReady, { once: true });
 
-    function fallbackVideoBuffering() {
-      if (introVideoSrc) introVideoSrc.src = targetVideoSrc;
-      introVideoPlayer.load();
-
-      function updateFromBuffer() {
-        if (introVideoPlayer.readyState >= 4) {
-          videoFullyReady = true;
-          targetPercent = 100;
-          return;
-        }
-        if (introVideoPlayer.buffered.length > 0 && introVideoPlayer.duration > 0) {
-          const end = introVideoPlayer.buffered.end(introVideoPlayer.buffered.length - 1);
-          const pct = Math.floor((end / introVideoPlayer.duration) * 100);
-          targetPercent = Math.min(98, Math.max(targetPercent, pct));
-        }
-        if (!videoFullyReady) {
-          requestAnimationFrame(updateFromBuffer);
-        }
-      }
-
-      introVideoPlayer.addEventListener('canplaythrough', () => {
-        videoFullyReady = true;
-        targetPercent = 100;
-      }, { once: true });
-
-      introVideoPlayer.addEventListener('progress', updateFromBuffer);
-      updateFromBuffer();
-    }
-
-    loadIntroMedia();
+    // Slow climb while waiting, so the counter never stalls at the start
+    const loadCreepInterval = setInterval(() => {
+      if (pageFullyReady) { clearInterval(loadCreepInterval); return; }
+      if (targetPercent < 90) targetPercent += 1;
+    }, 50);
 
     // ==========================================================
-    // UNIFIED CYBER SOUND EFFECTS ENGINE (WEB AUDIO API)
+    // UI SOUND EFFECTS (Web Audio API, synthesized in the page, no files)
+    // Soft ticks, air whooshes, a red-burst sweep, a power-on buzz, a celebration and a medal throw.
+    // Each one is very short and quiet, far below the music.
+    // The effects are always on. They never follow the music button and cannot be switched off.
+    // The browser only allows audio after a real press, tap or key, so the effects unlock on the first one.
+    // The AudioContext is created only after that first gesture, so the browser never warns.
     // ==========================================================
-    let sfxEnabled = true;
-    let sfxAudioCtx = null;
-    let sfxMasterGain = null;
+    const SOUND_KEY = 'shoya-sound';
+    let soundPref = 'on';          // MUSIC ONLY: 'on' or 'off', remembered between visits. The effects never read this.
+    try { if (localStorage.getItem(SOUND_KEY) === 'off') soundPref = 'off'; } catch (_) {}
 
-    function getSfxContext() {
-      if (!sfxEnabled) return null;
+    function soundOn() { return soundPref !== 'off'; }   // music only
+
+    function setSoundPref(v) {
+      soundPref = v;
+      try { localStorage.setItem(SOUND_KEY, v); } catch (_) {}
+    }
+
+    const SFX_LEVEL = 0.55;        // effects bus level; each effect peaks around 0.01 to 0.05 (the music sits at 0.35)
+    const sfxFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const SFX_GESTURES = ['pointerdown', 'keydown', 'touchstart', 'click'];
+    let gestureSeen = false;
+    let sfxCtx = null, sfxBus = null, sfxNoise = null;
+    const sfxLast = {};
+
+    function onSfxGesture() {
+      gestureSeen = true;
+      SFX_GESTURES.forEach(t => window.removeEventListener(t, onSfxGesture, true));
+      sfxContext();   // unlock on the first real press, tap or key
+    }
+    SFX_GESTURES.forEach(t => window.addEventListener(t, onSfxGesture, { capture: true, passive: true }));
+
+    // The effects context: created and resumed only after a real gesture. Not tied to the music button.
+    function sfxContext() {
+      if (!gestureSeen) return null;
       try {
-        if (!sfxAudioCtx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) {
-            sfxAudioCtx = new AudioCtx();
-            sfxMasterGain = sfxAudioCtx.createGain();
-            sfxMasterGain.gain.setValueAtTime(0.9, sfxAudioCtx.currentTime);
-            sfxMasterGain.connect(sfxAudioCtx.destination);
-          }
+        if (!sfxCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          sfxCtx = new AC();
+          sfxBus = sfxCtx.createGain();
+          sfxBus.gain.value = SFX_LEVEL;
+          sfxBus.connect(sfxCtx.destination);
         }
-        if (sfxAudioCtx && sfxAudioCtx.state === 'suspended') {
-          sfxAudioCtx.resume().catch(() => {});
-        }
-        return sfxAudioCtx;
-      } catch (e) {
+        if (sfxCtx.state === 'suspended') sfxCtx.resume().catch(() => {});
+        return sfxCtx;
+      } catch (_) {
         return null;
       }
     }
 
-    // Auto-resume context on early user interactions
-    ['click', 'touchstart', 'mousemove', 'keydown', 'wheel'].forEach(evt => {
-      window.addEventListener(evt, () => {
-        const ctx = getSfxContext();
-        if (ctx && ctx.state === 'suspended') {
-          ctx.resume().catch(() => {});
+    // Rate limit: the same effect fires at most once per gap (ms)
+    function sfxDue(key, gap) {
+      const now = performance.now();
+      if (sfxLast[key] !== undefined && now - sfxLast[key] < gap) return false;
+      sfxLast[key] = now;
+      return true;
+    }
+
+    // A short tone: fast attack, exponential tail
+    function sfxTone(ctx, t, o) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = o.type || 'sine';
+      osc.frequency.setValueAtTime(o.f0, t);
+      if (o.f1) osc.frequency.exponentialRampToValueAtTime(o.f1, t + o.dur);
+      let out = osc;
+      if (o.lp) {
+        const f = ctx.createBiquadFilter();
+        f.type = 'lowpass';
+        f.frequency.value = o.lp;
+        osc.connect(f);
+        out = f;
+      }
+      const a = o.attack || 0.003;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(o.peak, t + a);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + a + o.dur);
+      out.connect(g);
+      g.connect(sfxBus);
+      osc.start(t);
+      osc.stop(t + a + o.dur + 0.03);
+    }
+
+    // A soft air sound: band-passed brown noise that sweeps from f0 to f1
+    function sfxWhoosh(ctx, t, o) {
+      if (!sfxNoise || sfxNoise.sampleRate !== ctx.sampleRate) {
+        const len = Math.floor(ctx.sampleRate * 1.5);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        let v = 0, max = 0;
+        for (let i = 0; i < len; i++) {
+          v = (v + (Math.random() * 2 - 1) * 0.08) * 0.995;
+          d[i] = v;
+          if (Math.abs(v) > max) max = Math.abs(v);
         }
-      }, { passive: true, once: true });
-    });
+        for (let i = 0; i < len; i++) d[i] /= (max || 1);
+        sfxNoise = buf;
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = sfxNoise;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.Q.value = o.q || 0.8;
+      bp.frequency.setValueAtTime(o.f0, t);
+      bp.frequency.exponentialRampToValueAtTime(o.f1, t + o.dur);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(o.peak, t + o.dur * 0.35);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(sfxBus);
+      src.start(t);
+      src.stop(t + o.dur + 0.02);
+    }
+
+    // A low sweep: a triangle tone that glides in pitch behind a closing lowpass
+    function sfxSweep(ctx, t, o) {
+      const osc = ctx.createOscillator();
+      const lp = ctx.createBiquadFilter();
+      const g = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(o.f0, t);
+      osc.frequency.exponentialRampToValueAtTime(o.f1, t + o.dur);
+      lp.type = 'lowpass';
+      lp.Q.value = 0.3;
+      lp.frequency.setValueAtTime(o.lp0, t);
+      lp.frequency.exponentialRampToValueAtTime(o.lp1, t + o.dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(o.peak, t + o.dur * 0.3);
+      g.gain.setValueAtTime(o.peak, t + o.dur * 0.7);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
+      osc.connect(lp);
+      lp.connect(g);
+      g.connect(sfxBus);
+      osc.start(t);
+      osc.stop(t + o.dur + 0.03);
+    }
+
+    // Runs an effect now (or after a short delay). Capped, so a burst of events never piles up.
+    let sfxBusy = 0;
+    function sfxPlay(fn, delay) {
+      const ctx = sfxContext();
+      if (!ctx || sfxBusy >= 12) return;
+      sfxBusy++;
+      setTimeout(() => { sfxBusy--; }, 1600 + (delay || 0) * 1000);
+      try { fn(ctx, ctx.currentTime + (delay || 0)); } catch (_) {}
+    }
 
     window.soundFX = {
-      // 1. Loading Counter Tactile Mechanical Click (Crisp, warm & non-fatiguing rotary tick)
-      countTick(num) {
-        const ctx = getSfxContext();
-        if (!ctx) return;
-        try {
-          const now = ctx.currentTime;
-          
-          // Organic warm tactile click (pleasant percussive impulse)
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          
-          osc.type = 'triangle';
-          
-          // Subtle warm downward deflection (310Hz down to 75Hz in 11ms)
-          const baseFreq = 290 + ((num % 8) * 5);
-          osc.frequency.setValueAtTime(baseFreq, now);
-          osc.frequency.exponentialRampToValueAtTime(75, now + 0.012);
-          
-          gain.gain.setValueAtTime(0.12, now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.013);
-          
-          osc.connect(gain);
-          gain.connect(sfxMasterGain || ctx.destination);
-          
-          osc.start(now);
-          osc.stop(now + 0.014);
-        } catch(e) {}
+      // soft tick: buttons, links and menu taps
+      tick() { sfxPlay((c, t) => sfxTone(c, t, { f0: 1320, f1: 980, dur: 0.03, peak: 0.035, attack: 0.002, lp: 4000 })); },
+      // subtle hover tick: desktop only, rate limited so it never spams
+      hover() {
+        if (!sfxFinePointer || !sfxDue('hover', 110)) return;
+        sfxPlay((c, t) => sfxTone(c, t, { f0: 1900, f1: 1500, dur: 0.016, peak: 0.012, attack: 0.002 }));
       },
-
-      // 2. Loading Complete Telemetry Lock Chime
-      countComplete() {
-        const ctx = getSfxContext();
-        if (!ctx) return;
-        try {
-          const now = ctx.currentTime;
-          [880, 1320, 1760].forEach((freq, idx) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, now + (idx * 0.04));
-            gain.gain.setValueAtTime(0.24, now + (idx * 0.04));
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38 + (idx * 0.04));
-            osc.connect(gain);
-            gain.connect(sfxMasterGain || ctx.destination);
-            osc.start(now + (idx * 0.04));
-            osc.stop(now + 0.42 + (idx * 0.04));
-          });
-        } catch(e) {}
-      },
-
-      // 3. Button Click (Punchy Mechanical / Cyber Snap)
-      btnClick() {
-        const ctx = getSfxContext();
-        if (!ctx) return;
-        try {
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(520, now);
-          osc.frequency.exponentialRampToValueAtTime(75, now + 0.045);
-          
-          gain.gain.setValueAtTime(0.28, now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
-          
-          osc.connect(gain);
-          gain.connect(sfxMasterGain || ctx.destination);
-          
-          osc.start(now);
-          osc.stop(now + 0.055);
-        } catch(e) {}
-      },
-
-      // 4. Button & Nav Hover (Crisp micro-beep)
-      btnHover() {
-        const ctx = getSfxContext();
-        if (!ctx) return;
-        try {
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(1850, now);
-          
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.015);
-          
-          osc.connect(gain);
-          gain.connect(sfxMasterGain || ctx.destination);
-          
-          osc.start(now);
-          osc.stop(now + 0.018);
-        } catch(e) {}
-      },
-
-      // 5. Card / Media Hover (Warm holographic frequency sweep)
       cardHover() {
-        const ctx = getSfxContext();
-        if (!ctx) return;
-        try {
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const filter = ctx.createBiquadFilter();
-          const gain = ctx.createGain();
-          
-          osc.type = 'sawtooth';
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(650, now);
-          filter.frequency.exponentialRampToValueAtTime(1100, now + 0.08);
-          
-          osc.frequency.setValueAtTime(220, now);
-          osc.frequency.exponentialRampToValueAtTime(420, now + 0.08);
-          
-          gain.gain.setValueAtTime(0.22, now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.095);
-          
-          osc.connect(filter);
-          filter.connect(gain);
-          gain.connect(sfxMasterGain || ctx.destination);
-          
-          osc.start(now);
-          osc.stop(now + 0.1);
-        } catch(e) {}
+        if (!sfxFinePointer || !sfxDue('card', 200)) return;
+        sfxPlay((c, t) => sfxTone(c, t, { f0: 1150, f1: 980, dur: 0.024, peak: 0.014, attack: 0.003, lp: 3000 }));
       },
-
-      // 6. Card Select / Expand Lightbox (Ascending digital data surge)
-      cardSelect() {
-        const ctx = getSfxContext();
-        if (!ctx) return;
-        try {
-          const now = ctx.currentTime;
-          [330, 495, 660, 990].forEach((freq, idx) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now + (idx * 0.035));
-            gain.gain.setValueAtTime(0.24, now + (idx * 0.035));
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22 + (idx * 0.035));
-            osc.connect(gain);
-            gain.connect(sfxMasterGain || ctx.destination);
-            osc.start(now + (idx * 0.035));
-            osc.stop(now + 0.26 + (idx * 0.035));
+      // air on open (rising) and on close (falling)
+      cardOpen() { sfxPlay((c, t) => sfxWhoosh(c, t, { f0: 380, f1: 2000, dur: 0.42, peak: 0.05, q: 0.7 })); },
+      cardClose() { sfxPlay((c, t) => sfxWhoosh(c, t, { f0: 1800, f1: 340, dur: 0.34, peak: 0.04, q: 0.7 })); },
+      // Projects red burst: the rising sweep lasts as long as the 1.2 s burst; the reverse runs as the red block shrinks back
+      projectOpen() { sfxPlay((c, t) => sfxSweep(c, t, { f0: 150, f1: 820, dur: 1.2, peak: 0.045, lp0: 500, lp1: 2400 })); },
+      projectClose(delay) { sfxPlay((c, t) => sfxSweep(c, t, { f0: 820, f1: 150, dur: 0.6, peak: 0.035, lp0: 2400, lp1: 500 }), delay); },
+      // soft pop on the back-to-top arrow
+      topPop() { sfxPlay((c, t) => sfxTone(c, t, { f0: 320, f1: 640, dur: 0.07, peak: 0.05, attack: 0.003, lp: 2600 })); },
+      // POWER footer lights up: a mains buzz rising in, with a soft crackle on each flicker of the word
+      powerOn() {
+        sfxPlay((c, t) => {
+          sfxTone(c, t, { type: 'sawtooth', f0: 100, f1: 130, dur: 0.75, peak: 0.008, attack: 0.08, lp: 650 });
+          // crackles on the frames where the CSS flicker switches the word on (8%, 22%, 42%, 55% of 1.1 s)
+          [0.088, 0.22, 0.418, 0.605].forEach((dt, i) => {
+            sfxWhoosh(c, t + dt, { f0: 3200 - i * 300, f1: 1800, dur: 0.05, peak: 0.018 - i * 0.002, q: 1.2 });
           });
-        } catch(e) {}
+        });
       },
-
-      // 7. Card Close / Modal Dismiss (Descending chirp)
-      cardClose() {
-        const ctx = getSfxContext();
-        if (!ctx) return;
-        try {
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(780, now);
-          osc.frequency.exponentialRampToValueAtTime(200, now + 0.075);
-          
-          gain.gain.setValueAtTime(0.22, now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
-          
-          osc.connect(gain);
-          gain.connect(sfxMasterGain || ctx.destination);
-          
-          osc.start(now);
-          osc.stop(now + 0.085);
-        } catch(e) {}
+      // awards: a soft rising arpeggio with a shimmer, when the confetti volley fires
+      celebrate() {
+        if (!sfxDue('celebrate', 900)) return;
+        sfxPlay((c, t) => {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            sfxTone(c, t + i * 0.07, { f0: f, dur: 0.32, peak: 0.024, attack: 0.008, lp: 4200 });
+          });
+          sfxWhoosh(c, t + 0.05, { f0: 2200, f1: 4200, dur: 0.6, peak: 0.011, q: 1.5 });
+        });
       },
-
-      // 8. Milestone Pill Tag Select / Unlock Click
-      pillSelect() {
-        const ctx = getSfxContext();
-        if (!ctx) return;
-        try {
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(880, now);
-          osc.frequency.exponentialRampToValueAtTime(420, now + 0.035);
-          
-          gain.gain.setValueAtTime(0.25, now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
-          
-          osc.connect(gain);
-          gain.connect(sfxMasterGain || ctx.destination);
-          
-          osc.start(now);
-          osc.stop(now + 0.045);
-        } catch(e) {}
+      // a small light pop for each later confetti puff
+      confettiPop() {
+        if (!sfxDue('confetti', 150)) return;
+        sfxPlay((c, t) => sfxTone(c, t, { type: 'triangle', f0: 1400, f1: 2100, dur: 0.04, peak: 0.009, attack: 0.002, lp: 4000 }));
+      },
+      // medal thrown: a fast air whoosh, then a soft low thud where it lands (the impact burst)
+      medalThrow(power) {
+        if (!sfxDue('throw', 400)) return;
+        const p = Math.max(0, Math.min(1, power || 0));
+        sfxPlay((c, t) => {
+          sfxWhoosh(c, t, { f0: 2600, f1: 280, dur: 0.42, peak: 0.02 + 0.015 * p, q: 0.9 });
+          sfxTone(c, t + 0.4, { f0: 150, f1: 58, dur: 0.24, peak: 0.028 + 0.018 * p, attack: 0.003, lp: 520 });
+        });
+      },
+      // section reveal: very subtle, rate limited
+      reveal() {
+        if (!sfxDue('reveal', 380)) return;
+        sfxPlay((c, t) => sfxTone(c, t, { f0: 620, f1: 760, dur: 0.12, peak: 0.005, attack: 0.02, lp: 2000 }));
+      },
+      // mobile header strip (three dashes) open and close
+      menuOpen() { sfxPlay((c, t) => sfxWhoosh(c, t, { f0: 500, f1: 1600, dur: 0.22, peak: 0.02, q: 0.7 })); },
+      menuClose() { sfxPlay((c, t) => sfxWhoosh(c, t, { f0: 1400, f1: 420, dur: 0.2, peak: 0.018, q: 0.7 })); },
+      // music button: two soft ticks, rising when the music comes on, falling when it goes off
+      toggleOn() {
+        sfxPlay((c, t) => {
+          sfxTone(c, t, { f0: 880, dur: 0.03, peak: 0.02, attack: 0.002, lp: 3500 });
+          sfxTone(c, t + 0.05, { f0: 1320, dur: 0.035, peak: 0.022, attack: 0.002, lp: 3500 });
+        });
+      },
+      toggleOff() {
+        sfxPlay((c, t) => {
+          sfxTone(c, t, { f0: 1320, dur: 0.03, peak: 0.02, attack: 0.002, lp: 3500 });
+          sfxTone(c, t + 0.05, { f0: 880, dur: 0.035, peak: 0.022, attack: 0.002, lp: 3500 });
+        });
+      },
+      // typing: a tiny tick, rate limited
+      typeTick() {
+        if (!sfxDue('type', 70)) return;
+        sfxPlay((c, t) => sfxTone(c, t, { type: 'triangle', f0: 2200, f1: 1800, dur: 0.012, peak: 0.005, attack: 0.002, lp: 3500 }));
+      },
+      // counter steps (the loader number)
+      countTick() {
+        if (!sfxDue('count', 150)) return;
+        sfxPlay((c, t) => sfxTone(c, t, { f0: 1000, dur: 0.015, peak: 0.005, attack: 0.002, lp: 3000 }));
+      },
+      // loader finished: a soft two-note chime
+      countComplete() {
+        sfxPlay((c, t) => {
+          sfxTone(c, t, { f0: 660, dur: 0.3, peak: 0.025, attack: 0.01, lp: 2500 });
+          sfxTone(c, t + 0.09, { f0: 990, dur: 0.3, peak: 0.02, attack: 0.01, lp: 2500 });
+        });
       }
     };
+    // names the page already uses, mapped to the new sounds
+    window.soundFX.btnClick = window.soundFX.tick;
+    window.soundFX.btnHover = window.soundFX.hover;
+    window.soundFX.pillSelect = window.soundFX.tick;
+    window.soundFX.cardSelect = window.soundFX.cardOpen;
 
     // Counter step logic: strictly driven by video buffer completion
     const counterInterval = setInterval(() => {
       if (displayPercent < targetPercent) {
         displayPercent++;
         loaderNumber.textContent = displayPercent;
-        if (window.soundFX && displayPercent % 2 === 0) {
-          window.soundFX.countTick(displayPercent);
-        }
+        if (window.soundFX) window.soundFX.countTick();
       }
       
-      // ONLY complete to 100 when video has fully buffered into memory
-      if (displayPercent >= 100 && videoFullyReady) {
+      // Complete to 100 only once the whole page has loaded
+      if (displayPercent >= 100 && pageFullyReady) {
         clearInterval(counterInterval);
         loaderNumber.textContent = '100';
         if (window.soundFX) window.soundFX.countComplete();
-        setTimeout(transitionToGate, 220);
+        setTimeout(openLanding, 220);
       }
     }, 18);
 
-    function transitionToGate() {
-      if (loadingScreen && introGate) {
-        loadingScreen.classList.remove('active');
-        introGate.classList.add('active');
-        prewarmRedXTransition();
-        initGlobalSoundTriggers();
-      }
+    // Loader finished: the landing page opens directly (no gate, no intro video)
+    function openLanding() {
+      if (loadingScreen) loadingScreen.classList.remove('active');
+      prewarmRedXTransition();
+      initGlobalSoundTriggers();
+      completeIntro();
+      startMusicOnOpen();
     }
 
     // Attach audio triggers to buttons, links, and cards
     function initGlobalSoundTriggers() {
-      document.querySelectorAll('button, .btn-ghost, .intro-btn, .lab-tag-pill, .contact-btn, a').forEach(el => {
+      ['internMorphCard', 'projectMorphCard'].forEach((id) => {
+        const morph = document.getElementById(id);
+        if (!morph || morph.__soundWatch) return;
+        morph.__soundWatch = true;
+        let wasOpen = morph.classList.contains('is-expanded');
+        new MutationObserver(() => {
+          const isOpen = morph.classList.contains('is-expanded');
+          if (isOpen && !wasOpen && window.soundFX) window.soundFX.cardOpen();
+          wasOpen = isOpen;
+        }).observe(morph, { attributes: true, attributeFilter: ['class'] });
+      });
+
+      document.querySelectorAll('button, .btn-ghost, .lab-tag-pill, .contact-btn, a').forEach(el => {
         if (!el.__hasSoundAttached) {
           el.__hasSoundAttached = true;
           el.addEventListener('pointerenter', () => {
             if (window.soundFX) window.soundFX.btnHover();
           });
           el.addEventListener('click', () => {
-            if (window.soundFX) window.soundFX.btnClick();
+            if (window.soundFX && el.id !== 'floatingTopBtn') window.soundFX.btnClick();
           });
         }
       });
@@ -5452,80 +5184,6 @@
             if (window.soundFX) window.soundFX.cardHover();
           });
         }
-      });
-    }
-
-    // Intro Skip Flow
-    let skipPrompted = false;
-
-    function skipIntroDirectly() {
-      if (introVideoPlayer) {
-        introVideoPlayer.pause();
-      }
-      completeIntro();
-    }
-
-    if (introSkipBtn) {
-      introSkipBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (window.soundFX) window.soundFX.btnClick();
-
-        if (!skipPrompted) {
-          skipPrompted = true;
-          sarcasticReply.textContent = "Watch intro for the best experience. Still want to skip?";
-          sarcasticReply.classList.add('visible');
-          introSkipBtn.classList.remove('ghost');
-          introSkipBtn.classList.add('confirm-skip');
-          introSkipBtn.innerHTML = '<span>YES, SKIP INTRO</span><span class="btn-arrow">→</span>';
-        } else {
-          skipIntroDirectly();
-        }
-      });
-    }
-
-    const videoSkipBtn = document.getElementById('videoSkipBtn');
-    if (videoSkipBtn) {
-      videoSkipBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        if (window.soundFX) window.soundFX.btnClick();
-        skipIntroDirectly();
-      });
-    }
-
-    // Start Intro Video on button click with sound
-    if (introStartBtn) {
-      introStartBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const ctx = getSfxContext();
-        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-        introGate.classList.remove('active');
-        introVideoWrap.classList.add('active');
-
-        introVideoPlayer.currentTime = 0;
-        introVideoPlayer.muted = false;
-        introVideoPlayer.volume = 1.0;
-
-        const playPromise = introVideoPlayer.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(err => {
-            console.warn('Video play caught:', err);
-            introVideoPlayer.muted = true;
-            introVideoPlayer.play().then(() => {
-              introVideoPlayer.muted = false;
-            }).catch(e => {
-              completeIntro();
-            });
-          });
-        }
-        // Start rendering main page media and pre-warm transition while intro video plays
-        if (heroLoopVideo) {
-          heroLoopVideo.play().catch(e => console.log('Hero video background play waiting:', e));
-        }
-        if (audio) {
-          audio.load();
-        }
-        prewarmRedXTransition();
       });
     }
 
@@ -5695,28 +5353,6 @@
       animId = requestAnimationFrame(render);
     }
 
-    // Trigger transition slightly before video completely ends (during end black pause frame)
-    let transitionStarted = false;
-    function checkTimeForTransition() {
-      if (transitionStarted || !introVideoPlayer.duration) return;
-      const remaining = introVideoPlayer.duration - introVideoPlayer.currentTime;
-      // Trigger when ~0.65s remain (during the black pause), or if beyond 1.5s
-      if (remaining <= 0.65 || introVideoPlayer.currentTime >= (introVideoPlayer.duration - 0.65)) {
-        transitionStarted = true;
-        completeIntro();
-      }
-    }
-
-    if (introVideoPlayer) {
-      introVideoPlayer.addEventListener('timeupdate', checkTimeForTransition);
-      introVideoPlayer.addEventListener('ended', () => {
-        if (!transitionStarted) {
-          transitionStarted = true;
-          completeIntro();
-        }
-      });
-    }
-
     let introCompleted = false;
     function completeIntro() {
       if (introCompleted) return;
@@ -5724,19 +5360,8 @@
 
       // Trigger Red '✕' Grid Transition before opening main landing page
       triggerRedXTransition(() => {
-        // Start continuous landing page audio immediately
-        startMainAudio();
+        // Music starts on its own when the landing page opens (startMusicOnOpen), with a first-touch fallback
 
-        // Clean up and dismantle intro video and resources to free GPU & memory
-        if (introVideoPlayer) {
-          introVideoPlayer.pause();
-          introVideoPlayer.removeAttribute('src');
-          introVideoPlayer.load();
-        }
-        if (introBlobUrl) {
-          URL.revokeObjectURL(introBlobUrl);
-          introBlobUrl = null;
-        }
         if (introPortal && introPortal.parentNode) {
           introPortal.remove();
         }
@@ -5795,6 +5420,7 @@
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('revealed');
+            if (window.soundFX) window.soundFX.reveal();
             obs.unobserve(entry.target);
           }
         });
@@ -5832,7 +5458,7 @@
     // Back-to-top button: a short smooth scroll to the top, then every scroll-in animation is reset.
     // Reset happens at the top, where everything below the hero is off screen, so nothing visibly flashes.
     function scrollToTopAndReset() {
-      if (window.soundFX) window.soundFX.btnClick();
+      if (window.soundFX) window.soundFX.topPop();
       if (topScrollRaf) { cancelAnimationFrame(topScrollRaf); topScrollRaf = 0; }
 
       const startY = window.scrollY || document.documentElement.scrollTop;
@@ -5973,71 +5599,135 @@
     initScrollAnimations();
 
     // ==========================================================
-    // 4. CONTINUOUS LANDING PAGE AUDIO ENGINE
+    // 4. BACKGROUND MUSIC (landing page, volume 0.35)
+    // Starts by itself when the landing page opens, if the browser allows sound without a tap.
+    // If the browser blocks it, the music starts on the visitor's first press, tap, key or click (once, with a fade-in).
+    // A visitor who turned the sound off is never started again by the page.
+    // The sound button always shows whether music is really playing.
     // ==========================================================
     const audio = document.getElementById('siteAudio');
     const soundToggle = document.getElementById('soundToggle');
     const soundLabel = document.getElementById('soundLabel');
     const soundBars = document.querySelectorAll('.sound-bar');
+    const MUSIC_VOLUME = 0.35;
+    let musicFade = 0;
+    let firstTouchArmed = false;
+    let fadeArmed = false;   // the fade-in starts once, when the music really begins playing
 
-    let audioIsPlaying = false;
+    if (audio) audio.volume = MUSIC_VOLUME;
 
-    function startMainAudio() {
-      sfxEnabled = true;
-      const ctx = getSfxContext();
-      if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-      if (sfxMasterGain && ctx) sfxMasterGain.gain.setValueAtTime(0.9, ctx.currentTime);
-
-      if (!audioIsPlaying && audio) {
-        audio.muted = false;
-        audio.volume = 0.78;
-        const p = audio.play();
-        if (p !== undefined) {
-          p.then(() => {
-            audioIsPlaying = true;
-            soundLabel.textContent = '[on]';
-            soundBars.forEach(b => b.classList.add('playing'));
-            logTerminal('[AUDIO] Autoplay active: portbgm');
-          }).catch(err => {
-            console.warn('Continuous audio play waiting for gesture:', err);
-          });
-        }
-      }
+    function paintSoundButton() {
+      const playing = !!audio && !audio.paused;
+      if (soundLabel) soundLabel.textContent = playing ? '[on]' : '[off]';
+      soundBars.forEach(b => b.classList.toggle('playing', playing));
+      if (soundToggle) soundToggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
     }
 
-    // Fallback unlock for landing page click/scroll if ever needed
-    ['click', 'touchstart', 'keydown'].forEach(evt => {
-      window.addEventListener(evt, () => {
-        if (introCompleted && !audioIsPlaying) {
-          startMainAudio();
-        }
-      }, { passive: true, once: true });
-    });
+    function fadeMusic(target, ms) {
+      cancelAnimationFrame(musicFade);
+      const from = audio.volume, t0 = performance.now();
+      const step = (now) => {
+        // rAF timestamps can be a hair earlier than t0, so keep the progress inside 0..1 (volume must stay in range)
+        const k = Math.max(0, Math.min(1, (now - t0) / ms));
+        audio.volume = Math.max(0, Math.min(1, k < 1 ? from + (target - from) * k : target));
+        if (k < 1) musicFade = requestAnimationFrame(step);
+      };
+      musicFade = requestAnimationFrame(step);
+    }
 
-    // Manual Toggle in header
+    // Starts the music with a fade-in. Resolves true (playing), false (blocked by the browser) or null (other error).
+    function startMusic() {
+      if (!audio) return Promise.resolve(null);
+      if (!audio.paused) return Promise.resolve(true);
+      audio.muted = false;
+      audio.volume = 0;
+      fadeArmed = true;
+      let p;
+      try { p = audio.play(); } catch (err) { p = Promise.reject(err); }
+      return Promise.resolve(p).then(() => {
+        startFadeIn();
+        paintSoundButton();
+        return true;
+      }, (err) => {
+        audio.pause();
+        audio.volume = MUSIC_VOLUME;
+        paintSoundButton();
+        if (err && err.name === 'NotAllowedError') return false;
+        logTerminal('[AUDIO] Playback could not start');
+        return null;
+      });
+    }
+
+    function startFadeIn() {
+      if (!fadeArmed) return;
+      fadeArmed = false;
+      fadeMusic(MUSIC_VOLUME, 1800);
+    }
+
+    function stopMusic() {
+      fadeArmed = false;
+      cancelAnimationFrame(musicFade);
+      audio.pause();
+      audio.volume = MUSIC_VOLUME;
+      paintSoundButton();
+    }
+
+    if (audio) {
+      audio.addEventListener('playing', () => { startFadeIn(); paintSoundButton(); });
+      ['play', 'pause', 'ended'].forEach(ev => audio.addEventListener(ev, paintSoundButton));
+    }
+
+    // First-touch fallback for browsers that block sound until the visitor interacts.
+    // Wheel and scroll do not count as a press for browsers, so only press, tap and key events start the music.
+    const FIRST_TOUCH = ['pointerdown', 'touchstart', 'click', 'keydown', 'wheel', 'scroll'];
+    const PRESS_EVENTS = ['pointerdown', 'touchstart', 'click', 'keydown'];
+
+    function onFirstTouch(e) {
+      if (!soundOn() || (soundToggle && e.target && soundToggle.contains(e.target))) {
+        disarmFirstTouch();   // the sound button handles its own taps
+        return;
+      }
+      if (PRESS_EVENTS.indexOf(e.type) === -1) return;
+      startMusic().then((ok) => { if (ok !== false) disarmFirstTouch(); });
+    }
+
+    function armFirstTouch() {
+      if (firstTouchArmed) return;
+      firstTouchArmed = true;
+      FIRST_TOUCH.forEach(t => window.addEventListener(t, onFirstTouch, { capture: true, passive: true }));
+    }
+
+    function disarmFirstTouch() {
+      if (!firstTouchArmed) return;
+      firstTouchArmed = false;
+      FIRST_TOUCH.forEach(t => window.removeEventListener(t, onFirstTouch, { capture: true }));
+    }
+
+    // Called when the landing page opens (after the loader)
+    function startMusicOnOpen() {
+      if (!audio) return;
+      if (!soundOn()) { paintSoundButton(); return; }   // the visitor turned the sound off before: stay silent
+      startMusic().then((ok) => {
+        if (ok === false) armFirstTouch();              // blocked by the browser: start on the first press
+      });
+    }
+
+    // Header music button: turns the background music on or off and remembers the choice.
+    // The UI effects are separate and always on, so this button never changes them.
     if (soundToggle) {
       soundToggle.addEventListener('click', (e) => {
         e.preventDefault();
-        const ctx = getSfxContext();
-        if (!audioIsPlaying) {
-          sfxEnabled = true;
-          if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-          if (sfxMasterGain && ctx) sfxMasterGain.gain.setValueAtTime(0.9, ctx.currentTime);
-          audio.muted = false;
-          audio.volume = 0.78;
-          audio.play().then(() => {
-            audioIsPlaying = true;
-            soundLabel.textContent = '[on]';
-            soundBars.forEach(b => b.classList.add('playing'));
-          });
+        disarmFirstTouch();
+        if (!audio.paused) {
+          setSoundPref('off');
+          stopMusic();
+          if (window.soundFX) window.soundFX.toggleOff();
+          logTerminal('[AUDIO] Music off');
         } else {
-          sfxEnabled = false;
-          if (sfxMasterGain && ctx) sfxMasterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
-          audio.pause();
-          audioIsPlaying = false;
-          soundLabel.textContent = '[off]';
-          soundBars.forEach(b => b.classList.remove('playing'));
-          logTerminal('[AUDIO] Playback paused');
+          setSoundPref('on');
+          startMusic();
+          if (window.soundFX) window.soundFX.toggleOn();
+          logTerminal('[AUDIO] Music on');
         }
       });
     }
@@ -6913,11 +6603,11 @@
     return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',') + ')';
   };
   const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
-  const CLOSE_MS = 450;
   const FLIP_MS = 800;
-  let page = null, lastTrigger = null, closeTimer = 0, inerted = [], flipping = false;
+  let page = null, lastTrigger = null, inerted = [], flipping = false;
+  let state = 'closed', pendingClose = false, histOwned = false, pjBurst = null, pjBurstAnim = null, sheetTimer = 0;
 
-  const bulletsHTML = (d) => '<ul class="pj-bullets">' + d.bullets.map((b) => '<li>' + esc(b) + '</li>').join('') + '</ul>';
+  const bulletsHTML = (d) => '<ul class="pj-bullets" style="--n:' + d.bullets.length + '">' + d.bullets.map((b, i) => '<li style="--i:' + i + '">' + esc(b) + '</li>').join('') + '</ul>';
   const reportHTML = (d) => (d.report ? '<a class="pj-btn pj-pdf" href="' + esc(d.report) + '"' + (d.reportNewTab ? ' target="_blank" rel="noopener"' : ' download') + '>Project report (PDF)</a>' : '');
 
   function headerHTML(d, style) {
@@ -6930,7 +6620,7 @@
   }
 
   function gateHTML(d, index) {
-    const specs = d.specs.map((s) => '<div class="pj-row"><small>' + esc(s.k) + '</small><span>' + esc(s.v) + '</span></div>').join('');
+    const specs = d.specs.map((s, i) => '<div class="pj-row" style="--i:' + i + ';--n:' + d.specs.length + '"><small>' + esc(s.k) + '</small><span>' + esc(s.v) + '</span></div>').join('');
     return '<div class="pj-body">' +
       '<aside class="pj-panel pj-left">' +
         '<div class="pj-wm" aria-hidden="true">' + pad2(index + 1) + '</div>' +
@@ -6953,7 +6643,7 @@
   }
 
   function cinematicHTML(d) {
-    const facts = d.specs.map((s) => '<div><dt>' + esc(s.k) + '</dt><dd>' + esc(s.v) + '</dd></div>').join('');
+    const facts = d.specs.map((s, i) => '<div style="--i:' + i + ';--n:' + d.specs.length + '"><dt>' + esc(s.k) + '</dt><dd>' + esc(s.v) + '</dd></div>').join('');
     return '<div class="pj-body">' +
       '<div class="pj-glow" aria-hidden="true"></div><div class="pj-vig" aria-hidden="true"></div>' +
       '<div class="pj-inner">' +
@@ -7346,7 +7036,10 @@
     sparks.length = 0;
   }
 
-  /* ---------- page shell ---------- */
+  /* ---------- page shell ----------
+     Open: a red block grows out of the trigger until the screen is solid red; the black sheet then rises from the
+     bottom and the details come in one by one. Close runs the same steps backwards.
+     state: closed | opening | open | closing. Only transform, opacity and clip-path are animated. */
   function build() {
     page = document.createElement('div');
     page.id = 'pjPage';
@@ -7355,7 +7048,7 @@
     page.setAttribute('role', 'dialog');
     page.setAttribute('aria-modal', 'true');
     page.setAttribute('aria-labelledby', 'pjTitle');
-    page.addEventListener('click', (e) => { if (e.target.closest('.pj-close')) close(); });
+    page.addEventListener('click', (e) => { if (e.target.closest('.pj-close')) requestClose(); });
     page.addEventListener('keydown', onKey);
     document.body.appendChild(page);
   }
@@ -7365,12 +7058,42 @@
     inerted = [];
   }
 
+  // The red block starts exactly over the element it came from. Returns the scale that makes it cover the whole screen.
+  function makeBurst(el) {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const live = !!el && el.isConnected;
+    let b = live ? el.getBoundingClientRect() : null;
+    if (!b || b.width < 2 || b.height < 2) b = { left: vw / 2 - 20, top: vh / 2 - 20, width: 40, height: 40 };
+    const w = b.width, h = b.height, cx = b.left + w / 2, cy = b.top + h / 2;
+    const r = Math.min(parseFloat(live ? getComputedStyle(el).borderTopLeftRadius : '0') || 0, h / 2);
+    const maxX = Math.max(cx, vw - cx), maxY = Math.max(cy, vh - cy);
+    const scale = 1.04 * Math.max((2 * maxX) / Math.max(w - 2 * r, 1), (2 * maxY) / h);
+    const node = document.createElement('div');
+    node.className = 'pj-burst';
+    node.setAttribute('aria-hidden', 'true');
+    node.style.left = b.left + 'px';
+    node.style.top = b.top + 'px';
+    node.style.width = w + 'px';
+    node.style.height = h + 'px';
+    node.style.borderRadius = r + 'px';
+    document.body.appendChild(node);
+    pjBurst = node;
+    return scale;
+  }
+
+  function removeBurst() {
+    if (pjBurstAnim) { pjBurstAnim.cancel(); pjBurstAnim = null; }
+    if (pjBurst) pjBurst.remove();
+    pjBurst = null;
+  }
+
   function open(index, trigger) {
     const d = projectsData[index];
-    if (!d || !page) return;
-    clearTimeout(closeTimer);
+    if (!d || !page || state !== 'closed') return;
     restoreSiblings();
+    removeBurst();
     lastTrigger = trigger || null;
+    pendingClose = false;
     const style = d.style === 'cinematic' ? 'cinematic' : 'gate';
     page.className = 'pj pj-' + style;
     page.innerHTML = headerHTML(d, style) + (style === 'cinematic' ? cinematicHTML(d) : gateHTML(d, index));
@@ -7381,11 +7104,33 @@
       if (el !== page && el.tagName !== 'SCRIPT' && !el.inert) { el.inert = true; inerted.push(el); }
     });
     root.classList.add('cx-open');
-    const show = () => page.classList.add('is-open');
-    if (reduceNow()) show(); else requestAnimationFrame(() => requestAnimationFrame(show));
+    history.pushState({ pjOpen: true }, '');
+    histOwned = true;
+    state = 'opening';
     simMount(d);
     const closeBtn = page.querySelector('.pj-close');
     if (closeBtn) closeBtn.focus({ preventScroll: true });
+    if (reduceNow()) { finishOpen(); return; }
+    const scale = makeBurst(trigger);
+    if (window.soundFX) window.soundFX.projectOpen();
+    pjBurstAnim = pjBurst.animate(
+      [{ transform: 'scale(1)' }, { transform: 'scale(' + scale + ')' }],
+      { duration: 1200, easing: 'cubic-bezier(0.45, 0, 0.2, 1)', fill: 'forwards' }
+    );
+    pjBurstAnim.finished.then(() => {
+      if (state !== 'opening') return;
+      page.classList.add('is-open');
+      sheetTimer = setTimeout(finishOpen, 800);
+    }, () => {});
+  }
+
+  function finishOpen() {
+    clearTimeout(sheetTimer);
+    if (state !== 'opening') return;
+    page.classList.add('is-open');
+    state = 'open';
+    removeBurst();
+    if (pendingClose) { pendingClose = false; requestClose(); }
   }
 
   // Focus goes back to the trigger; if that is hidden behind a flipped card, use the card's "Open" button.
@@ -7397,29 +7142,55 @@
     if (fb) fb.focus({ preventScroll: true });
   }
 
+  // Close button, Escape and the browser back button all end here. The page history entry is removed first,
+  // so the close animation runs once, from onPop.
+  function requestClose() {
+    if (state === 'closed' || state === 'closing') return;
+    if (state === 'opening') { pendingClose = true; return; }
+    if (histOwned) { histOwned = false; history.back(); return; }
+    close();
+  }
+
+  function onPop() {
+    histOwned = false;
+    if (state === 'open') close();
+    else if (state === 'opening') pendingClose = true;
+  }
+
   function close() {
-    if (!page || page.hidden || page.inert) return;
+    if (state !== 'open') return;
+    state = 'closing';
     simStop();
     page.inert = true;
     page.classList.remove('is-open');
-    clearTimeout(closeTimer);
-    const done = () => {
-      clearTimeout(closeTimer);
-      restoreSiblings();
-      root.classList.remove('cx-open');
-      page.hidden = true;
-      page.inert = false;
-      const t = lastTrigger;
-      lastTrigger = null;
-      focusReturn(t);
-    };
-    if (reduceNow()) done(); else closeTimer = setTimeout(done, CLOSE_MS);
+    if (reduceNow()) { finishClose(); return; }
+    // The sheet sinks away (CSS delay) and reveals the full red block, which then shrinks back into the trigger.
+    const scale = makeBurst(lastTrigger);
+    if (window.soundFX) window.soundFX.projectClose(0.85);
+    pjBurstAnim = pjBurst.animate(
+      [{ transform: 'scale(' + scale + ')' }, { transform: 'scale(1)' }],
+      { duration: 600, delay: 850, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'both' }
+    );
+    pjBurstAnim.finished.then(finishClose, () => {});
+  }
+
+  function finishClose() {
+    if (state !== 'closing') return;
+    removeBurst();
+    restoreSiblings();
+    root.classList.remove('cx-open');
+    page.hidden = true;
+    page.inert = false;
+    state = 'closed';
+    const t = lastTrigger;
+    lastTrigger = null;
+    focusReturn(t);
   }
 
   function onKey(e) {
-    if (page.hidden || page.inert) return;
-    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
-    if (e.key !== 'Tab') return;
+    if (page.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); requestClose(); return; }
+    if (e.key !== 'Tab' || page.inert) return;
     const items = Array.from(page.querySelectorAll(FOCUSABLE));
     if (!items.length) return;
     const first = items[0], last = items[items.length - 1], cur = document.activeElement;
@@ -7462,6 +7233,7 @@
     const cards = Array.from(document.querySelectorAll('.works-grid .project-card'));
     if (!cards.length) return;
     build();
+    window.addEventListener('popstate', onPop);
     cards.forEach((card) => {
       const index = Number(card.getAttribute('data-project-index'));
       setFlipped(card, false);
@@ -7953,6 +7725,7 @@
     busy = true; build();
     cur = { g, i }; srcCard = card; lastFocus = document.activeElement;
     fill(g, i);
+    if (window.soundFX) window.soundFX.cardOpen();
     cxScroll.scrollTop = 0;
     cx.classList.remove('in', 're', 'swap', 'vis', 'out', 'bp', 'bpf');
     const rm = reduceNow();
@@ -7982,6 +7755,7 @@
   function close() {
     if (busy || !cxOpen) return;
     busy = true; engStop();
+    if (window.soundFX) window.soundFX.cardClose();
     const g = cur.g, card = g.cards[cur.i];
     if (srcCard && srcCard !== card) srcCard.classList.remove('is-active-source');
     ensureVisible(card);
@@ -8271,6 +8045,7 @@
       };
       function setMenuOpen(open) {
         cancelHide();
+        if (open !== isOpen() && window.soundFX) (open ? window.soundFX.menuOpen : window.soundFX.menuClose)();
         menuHeader.classList.toggle('nav-open', open);
         menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
         menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
@@ -9074,6 +8849,10 @@
 
     // engineering: letters ignite one after another, objective types itself
     $$('.digital-giant-text span').forEach((l, i) => l.style.setProperty('--i', i));
+    // ENGINEERING flickers on like POWER: the same mains-buzz sound, once per switch-on (the first letter's flicker start), replays included
+    $$('.digital-giant-text').forEach((word) => word.addEventListener('animationstart', (e) => {
+      if (e.animationName === 'pfFlicker' && e.target === word.firstElementChild && window.soundFX) window.soundFX.powerOn();
+    }));
     const objP = $('.digital-manifesto-overlay p');
     if (objP && !reduce) {
       const full = objP.textContent.trim();
@@ -9090,7 +8869,9 @@
           const t0 = performance.now(), dur = Math.min(4200, full.length * 22);
           (function step(now) {
             const k = clamp((now - t0) / dur);
-            objP.textContent = full.slice(0, Math.round(full.length * k));
+            const nextLen = Math.round(full.length * k);
+            if (nextLen !== objP.textContent.length && window.soundFX) window.soundFX.typeTick();
+            objP.textContent = full.slice(0, nextLen);
             if (k < 1) typeRaf = requestAnimationFrame(step); else { typeRaf = 0; objP.style.minHeight = ''; }
           })(t0);
         });
@@ -9175,6 +8956,7 @@
       if (!auto) pf.touched = true;
       if (on) {
         pf.flash = 1;
+        if (window.soundFX) window.soundFX.powerOn();   // the POWER word flickers on (CSS pfFlicker), same moment
         const ts = pf.towers;
         for (let i = 0; i < ts.length - 1; i++) if (ts[i].x > -50 && ts[i].x < pf.W + 50) setTimeout(() => { if (pf.live) pfArc(ts[i].x, pf.gBot - ts[i].h, ts[i + 1].x, pf.gBot - ts[i + 1].h); }, i * 120);
       }
@@ -9445,6 +9227,7 @@
 
       function volley() {
         size();
+        if (window.soundFX) window.soundFX.celebrate();
         var m = fromSvg(0, 300);
         var k = w < 768 ? 0.6 : 1;
         var bursts = [
@@ -9459,6 +9242,7 @@
         bursts.forEach(function (b) {
           timers.push(setTimeout(function () {
             spawn(b.x, b.y, Math.round(b.n * k), b.speed);
+            if (b.at > 0 && window.soundFX) window.soundFX.confettiPop();
           }, b.at));
         });
       }
@@ -9718,6 +9502,7 @@
       }
       sp = Math.sqrt(v.x * v.x + v.y * v.y);
       if (sp > V_MAX) { v.x *= V_MAX / sp; v.y *= V_MAX / sp; }
+      if (sp > 400 && window.soundFX) window.soundFX.medalThrow(sp / 1600);   // the throw whoosh and the landing thud
       if (sp > 700) {
         // hard release: the confetti listens for this and puffs a little from the medal
         section.dispatchEvent(new CustomEvent('prize-release', { detail: {

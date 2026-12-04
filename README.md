@@ -2,7 +2,7 @@
 
 Personal portfolio of Yash Nemane, a third-year Electrical Engineering student (SSGMCE).
 Built with React and Vite: an animated landing page, an About section, projects, internships,
-certificates, skills and a contact form, with an intro video and background music.
+certificates, skills and a contact form, with a loading screen and background music.
 
 Live: https://heyshoya.github.io/portfolio/
 
